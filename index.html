@@ -1,0 +1,3549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面積・体積ドリル | TT-sensei</title>
+<style>
+/* =========================================================
+   TT-sensei「面積・体積ドリル」デザインシステム（外部CDN不使用）
+   ========================================================= */
+:root {
+  --bg: #f4f7f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #0f766e;       /* 落ち着いたティール */
+  --primary-light: #ccfbf1;
+  --primary-dark: #115e59;
+  --accent-blue: #2563eb;
+  --accent-blue-light: #dbeafe;
+  --accent-amber: #d97706;
+  --accent-amber-light: #fef3c7;
+  --success: #059669;
+  --success-light: #d1fae5;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+  --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   共通レイアウト・コンテナ
+   ========================================================= */
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 18px 36px;
+}
+
+/* ヘッダー（ホーム・サブ画面用） */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+}
+
+.site-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--accent-blue));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* 学年フィルターピル */
+.grade-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.grade-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.grade-pill.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ボタン共通 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+}
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+
+.btn-blue {
+  background: var(--accent-blue);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.2);
+}
+.btn-blue:hover:not(:disabled) { background: #1d4ed8; }
+
+.btn-amber {
+  background: var(--accent-amber);
+  color: #fff;
+}
+.btn-amber:hover:not(:disabled) { background: #b45309; }
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 8px 12px;
+}
+.btn-ghost:hover { background: var(--bg); color: var(--text); }
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.btn-lg {
+  padding: 14px 24px;
+  font-size: 16px;
+}
+
+/* =========================================================
+   ホーム画面
+   ========================================================= */
+.hero-banner {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-text h1 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.hero-text p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  text-align: center;
+  min-width: 92px;
+}
+
+.stat-chip-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.stat-chip-lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 860px) {
+  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .menu-grid { grid-template-columns: 1fr; }
+}
+
+.menu-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.menu-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.menu-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-muted);
+}
+
+.menu-card h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.menu-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* =========================================================
+   トレーニング設定画面（図形・レベル選択）
+   ========================================================= */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+
+.panel-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 10px;
+}
+
+.choice-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  text-align: left;
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.choice-card.selected {
+  border-color: #b45309;
+  background: #fef3c7;
+  color: #451a03;
+  box-shadow: 0 0 0 2px #fde68a;
+}
+
+.choice-card-title {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.choice-card-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.level-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .level-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* =========================================================
+   問題画面（100dvh スクロールなし基本設計）
+   ========================================================= */
+.problem-screen {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .problem-screen {
+    height: auto;
+    min-height: 100dvh;
+    overflow: auto;
+  }
+}
+
+.prob-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.prob-header-left, .prob-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.pill-tag.blue {
+  background: var(--accent-blue-light);
+  color: var(--accent-blue);
+}
+
+.pill-tag.amber {
+  background: var(--accent-amber-light);
+  color: var(--accent-amber);
+}
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-track {
+  width: 110px;
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.progress-text {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+/* 問題メインエリア：左に図形・右に回答（タブレット/PCで1画面収容） */
+.prob-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
+  gap: 14px;
+  padding: 14px 16px;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 860px) {
+  .prob-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+}
+
+.figure-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.prob-prompt {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.svg-stage {
+  flex: 1;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fbfdff;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+}
+
+.svg-stage svg {
+  width: 100%;
+  height: 100%;
+  max-height: 360px;
+  display: block;
+}
+
+.hint-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-amber-light);
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 回答パネル */
+.answer-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 分け方・長さ選択チップ */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.select-chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.select-chip.active {
+  border-color: #b45309;
+  background: #fbbf24;
+  color: #451a03;
+  box-shadow: 0 0 0 2px #fde68a;
+}
+.select-chip.active::before { content: "✓ "; font-weight: 900; }
+
+/* 式の組み立てエリア */
+.formula-display {
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.formula-display.focused {
+  border-color: var(--primary);
+  background: #ffffff;
+}
+
+.formula-token {
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 16px;
+}
+
+.formula-token.op {
+  background: var(--accent-blue-light);
+  color: var(--accent-blue);
+}
+
+.card-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.num-card, .op-card {
+  min-width: 44px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 800;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 2px 0 var(--border);
+}
+
+.num-card:hover { border-color: var(--primary); color: var(--primary); }
+
+.op-card {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: var(--accent-blue);
+  box-shadow: 0 2px 0 #bfdbfe;
+}
+
+.op-card.util {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* 答え・単位入力 */
+.answer-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.answer-input {
+  width: 130px;
+  height: 46px;
+  padding: 0 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 20px;
+  font-weight: 800;
+  text-align: right;
+  background: #fff;
+}
+
+.answer-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.unit-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.unit-btn {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.unit-btn.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* フィードバック・ステップ解説 */
+.feedback-card {
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.feedback-card.ok {
+  background: var(--success-light);
+  border: 1.5px solid #34d399;
+  color: #065f46;
+}
+
+.feedback-card.ng {
+  background: var(--danger-light);
+  border: 1.5px solid #f87171;
+  color: #991b1b;
+}
+
+.feedback-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.explain-steps {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.explain-step {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.action-footer {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.action-footer .btn {
+  flex: 1;
+}
+
+/* =========================================================
+   学習の記録・グラフ
+   ========================================================= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+@media (max-width: 720px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 64px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bar-track {
+  height: 12px;
+  background: var(--bg);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+}
+
+.bar-fill.warn { background: var(--accent-amber); }
+.bar-fill.bad { background: var(--danger); }
+
+/* =========================================================
+   A4縦プリントプレビュー & 印刷用CSS
+   ========================================================= */
+.print-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.form-select {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.a4-sheet {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  margin: 0 auto 24px;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #cbd5e1;
+  box-shadow: var(--shadow);
+  padding: 14mm 14mm 12mm;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #000;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.sheet-title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.sheet-meta {
+  font-size: 12px;
+  display: flex;
+  gap: 16px;
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.sheet-item {
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 58mm;
+  page-break-inside: avoid;
+}
+
+.sheet-item-q {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.sheet-item-svg {
+  height: 36mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheet-item-svg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sheet-answer-line {
+  border-top: 1px dotted #94a3b8;
+  padding-top: 4px;
+  margin-top: 4px;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.answer-sheet-page {
+  page-break-before: always;
+  break-before: page;
+}
+
+.ans-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.ans-item {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+/* トースト通知 */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  z-index: 999;
+}
+
+
+/* ナビキャラ案内 */
+.hero-banner{align-items:stretch}
+.hero-copy{flex:1 1 420px;min-width:260px}
+.hero-flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hero-flow span{background:#fff;border:1.5px solid #99f6e4;color:#115e59;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}
+.hero-art{flex:0 1 250px;min-width:220px}
+.hero-art img{width:100%;height:220px;object-fit:contain;border-radius:12px;display:block;background:#e0f2fe}
+.navi-bar{display:flex;align-items:center;gap:10px;margin-top:8px;background:#fff7ed;border:1.5px solid #fed7aa;border-radius:12px;padding:6px 10px;min-height:58px}
+.navi-bar img{width:46px;height:46px;object-fit:cover;border-radius:50%;background:#ffedd5;flex:0 0 auto}
+.navi-name{font-size:11px;font-weight:800;color:#9a3412;white-space:nowrap}
+.navi-speech{font-size:14px;font-weight:700;line-height:1.35}
+.hint-box{display:none}
+.sound-btn{min-width:44px}
+.summary-navi{display:flex;justify-content:center;align-items:center;gap:14px;margin:4px 0 10px}
+.summary-navi img{width:92px;height:118px;object-fit:contain}
+.summary-navi p{font-weight:800;color:var(--primary-dark);text-align:left;max-width:340px}
+.mistake-list{display:flex;flex-direction:column;gap:8px}
+.mistake-row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1.5px solid #fed7aa;background:#fff7ed;border-radius:10px;font-weight:700}
+@media(max-width:760px){.hero-art{flex-basis:100%}.hero-art img{max-height:170px}.navi-speech{font-size:13px}}
+/* =========================================================
+   印刷専用スタイル（A4縦・白背景・黒文字）
+   ========================================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print, .site-header, .print-controls, .toast {
+    display: none !important;
+  }
+  .container {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .a4-sheet {
+    width: 100% !important;
+    min-height: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 4mm !important;
+    margin: 0 !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- 共通ヘッダー（問題画面以外で表示） -->
+  <header id="siteHeader" class="site-header no-print">
+    <div class="site-header-inner">
+      <div class="brand" style="cursor:pointer" onclick="App.goHome()">
+        <div class="brand-logo">図</div>
+        <div>
+          <div class="brand-title">面積・体積ドリル</div>
+          <div class="brand-sub">TT-sensei 算数（小4〜6）</div>
+        </div>
+      </div>
+      <div class="grade-filter" id="gradeFilter" role="group" aria-label="学年フィルター">
+        <button class="grade-pill active" data-grade="all" onclick="App.setGrade('all')">すべて</button>
+        <button class="grade-pill" data-grade="4" onclick="App.setGrade(4)">4年生</button>
+        <button class="grade-pill" data-grade="5" onclick="App.setGrade(5)">5年生</button>
+        <button class="grade-pill" data-grade="6" onclick="App.setGrade(6)">6年生</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. ホーム画面 ==================== -->
+  <main id="viewHome" class="container">
+    <section class="hero-banner">
+      <div class="hero-copy">
+        <div class="hero-text">
+          <h1>図形を見抜き、式を組み立て、答えを導こう。</h1>
+          <p>向きが変わっても、高さが外にあっても、余計な数字があっても大丈夫。かいと一緒に、図形を読み取る力をつけよう。</p>
+        </div>
+        <div class="hero-flow" aria-label="学習の流れ"><span>① 図形を読む</span><span>② 使う長さを見抜く</span><span>③ 式を組み立てる</span><span>④ 計算する</span></div>
+        <div class="hero-stats" id="homeStats" style="margin-top:12px"></div>
+      </div>
+      <div class="hero-art"><img src="https://tt-sensei.github.io/navi-character-/assets/web/groups/learning/group-learning-math-shapes.webp" alt="図形を組み立てるナビキャラたち" onerror="this.style.display='none'"></div>
+    </section>
+
+    <section class="menu-grid">
+      <button class="menu-card" onclick="App.openSetup('area')">
+        <div class="menu-card-head">
+          <div class="menu-icon" style="background:#ccfbf1;color:#0f766e;">△</div>
+          <span class="menu-badge">平面図形</span>
+        </div>
+        <h2>面積トレーニング</h2>
+        <p>三角形や台形から、五角形・ドーナツ・葉っぱの形まで練習。</p>
+      </button>
+
+      <button class="menu-card" onclick="App.openSetup('volume')">
+        <div class="menu-card-head">
+          <div class="menu-icon" style="background:#dbeafe;color:#2563eb;">❐</div>
+          <span class="menu-badge">立体図形</span>
+        </div>
+        <h2>体積トレーニング</h2>
+        <p>直方体・いろいろな角柱・半円柱・組み合わせた立体の体積を練習。</p>
+      </button>
+
+      <button class="menu-card" onclick="App.startFormulaMode()">
+        <div class="menu-card-head">
+          <div class="menu-icon" style="background:#fef3c7;color:#d97706;">式</div>
+          <span class="menu-badge">思考・活用</span>
+        </div>
+        <h2>式を組み立てる</h2>
+        <p>外側の高さ・不要な情報・複合図形・逆算に特化。カードで式を作って解こう。</p>
+      </button>
+
+      <button class="menu-card" onclick="App.startCheckTest()">
+        <div class="menu-card-head">
+          <div class="menu-icon" style="background:#e0e7ff;color:#4338ca;">✓</div>
+          <span class="menu-badge">到達度確認</span>
+        </div>
+        <h2>実力チェック</h2>
+        <p>選んだ学年の範囲から全8問を出題。今の実力と苦手ポイントを診断します。</p>
+      </button>
+
+      <button class="menu-card" onclick="App.openRecords()">
+        <div class="menu-card-head">
+          <div class="menu-icon" style="background:#d1fae5;color:#059669;">📊</div>
+          <span class="menu-badge">苦手特訓</span>
+        </div>
+        <h2>学習の記録・特訓</h2>
+        <p>図形別・レベル別の正答率や間違いタイプを確認し、苦手を類題で特訓できます。</p>
+      </button>
+
+      <button class="menu-card" onclick="App.openPrint()">
+        <div class="menu-card-head">
+          <div class="menu-icon" style="background:#f1f5f9;color:#334155;">🖨</div>
+          <span class="menu-badge">A4縦対応</span>
+        </div>
+        <h2>プリント作成</h2>
+        <p>デジタルで理解し、紙で定着。解答ページ付きのA4縦プリントを自動作成します。</p>
+      </button>
+    </section>
+  </main>
+
+  <!-- ==================== 2. トレーニング設定画面 ==================== -->
+  <main id="viewSetup" class="container hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <button class="btn btn-outline btn-sm" onclick="App.goHome()">← ホームへ戻る</button>
+      <span id="setupModeLabel" class="pill-tag">面積トレーニング</span>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">1. 練習する図形をえらぶ</div>
+      <div class="choice-grid" id="setupShapeGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">2. レベルをえらぶ</div>
+      <div class="level-row" id="setupLevelGrid"></div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:12px;">
+      <button class="btn btn-primary btn-lg" onclick="App.startConfiguredSession()">この設定でスタート（5問）</button>
+    </div>
+  </main>
+
+  <!-- ==================== 3. 問題画面（100dvh スクロールなし） ==================== -->
+  <section id="viewProblem" class="problem-screen hidden">
+    <header class="prob-header">
+      <div class="prob-header-left">
+        <button class="btn btn-outline btn-sm" onclick="App.goHome()">← もどる</button>
+        <span id="probModeTag" class="pill-tag">面積</span>
+        <span id="probLevelTag" class="pill-tag blue">Lv.1</span>
+      </div>
+      <div class="prob-header-right">
+        <div class="progress-wrap">
+          <div class="progress-track"><div id="probProgressFill" class="progress-fill" style="width:20%"></div></div>
+          <span id="probProgressText" class="progress-text">1 / 5</span>
+        </div>
+        <button id="btnSound" class="btn btn-outline btn-sm sound-btn" onclick="App.toggleSound()" aria-label="音のオン・オフ">音 ON</button>
+        <button id="btnHint" class="btn btn-outline btn-sm" onclick="App.toggleHint()">かい、ヒントちょうだい</button>
+      </div>
+    </header>
+
+    <div class="prob-main">
+      <!-- 左：図形表示 -->
+      <div class="figure-panel">
+        <div id="probPrompt" class="prob-prompt">図形の面積を求めましょう。</div>
+        <div id="svgStage" class="svg-stage"></div>
+        <div class="navi-bar" aria-live="polite">
+          <img id="naviFace" src="https://tt-sensei.github.io/navi-character-/assets/web/characters/kai/expressions/01-normal-smile.webp" alt="かい" onerror="this.style.display='none'">
+          <div><div class="navi-name">かい</div><div id="naviSpeech" class="navi-speech">まず図形を見よう。使う長さはどれかな？</div></div>
+        </div>
+        <div id="hintBox" class="hint-box hidden"></div>
+      </div>
+
+      <!-- 右：回答エリア -->
+      <div class="answer-panel">
+        <!-- 分け方選択（レベル4 複合図形） -->
+        <div id="secSplit" class="hidden">
+          <div class="step-label"><span>① 図形の分け方・考え方を選ぶ</span></div>
+          <div id="splitChoices" class="chip-row"></div>
+        </div>
+
+        <!-- 使う長さ選択（レベル2） -->
+        <div id="secLength" class="hidden">
+          <div class="step-label"><span>① 計算に使う長さをすべて選ぶ</span></div>
+          <div id="lengthChoices" class="chip-row"></div>
+        </div>
+
+        <!-- 式の組み立て（レベル3〜5） -->
+        <div id="secFormula" class="hidden">
+          <div class="step-label">
+            <span>式を組み立てる（カードをタップ）</span>
+            <button class="btn-ghost btn-sm" onclick="App.clearFormula()">クリア</button>
+          </div>
+          <div id="formulaDisplay" class="formula-display focused"></div>
+          <div id="formulaCards" class="card-bank" style="margin-top:6px;"></div>
+        </div>
+
+        <!-- 答えと単位入力 -->
+        <div id="secAnswer">
+          <div class="step-label"><span>答えと単位を入力する</span></div>
+          <div class="answer-input-row">
+            <input id="answerInput" class="answer-input" type="text" inputmode="decimal" placeholder="答え" autocomplete="off">
+            <div id="unitGroup" class="unit-group"></div>
+          </div>
+        </div>
+
+        <!-- 判定・解説エリア -->
+        <div id="feedbackArea" class="hidden"></div>
+
+        <!-- 下部アクションボタン -->
+        <div class="action-footer">
+          <button id="btnSubmit" class="btn btn-primary btn-lg" onclick="App.submitAnswer()">答え合わせ</button>
+          <button id="btnNext" class="btn btn-blue btn-lg hidden" onclick="App.nextProblem()">次の問題へ →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 結果まとめ画面 ==================== -->
+  <main id="viewSummary" class="container hidden">
+    <div class="panel" style="text-align:center;">
+      <div id="summaryBadge" class="pill-tag" style="margin-bottom:10px;display:inline-block;">トレーニング完了</div>
+      <h1 id="summaryScore" style="font-size:32px;font-weight:800;margin-bottom:6px;">5問中 5問 正解！</h1>
+      <div class="summary-navi"><img src="https://tt-sensei.github.io/navi-character-/assets/web/characters/kai/fullbody/complete.webp" alt="かい" onerror="this.style.display='none'"><p id="summaryNavi">できてる。すごいじゃん！</p></div>
+      <p id="summarySub" style="color:var(--text-muted);margin-bottom:18px;">平均解答時間：12秒</p>
+      <div id="summaryList" style="text-align:left;max-width:680px;margin:0 auto 20px;display:flex;flex-direction:column;gap:8px;"></div>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="App.goHome()">ホームへ戻る</button>
+        <button class="btn btn-primary" onclick="App.retryCurrentSession()">もういちど挑戦（新しい問題）</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 5. 学習の記録・苦手特訓画面 ==================== -->
+  <main id="viewRecords" class="container hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+      <button class="btn btn-outline btn-sm" onclick="App.goHome()">← ホームへ戻る</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-amber" onclick="App.startWeaknessTraining()">🔥 苦手特訓をはじめる（類題5問）</button>
+        <button class="btn btn-outline btn-sm" onclick="App.confirmResetRecords()">記録リセット</button>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="recordSummaryGrid"></div>
+
+    <div class="panel">
+      <div class="panel-title">まちがえた問題（特訓で正解すると消えるよ）</div>
+      <div id="recordMistakes" class="mistake-list"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+      <div class="panel">
+        <div class="panel-title">図形別の正答率</div>
+        <div id="recordByShape"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">間違いタイプの分析</div>
+        <div id="recordByError"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 6. A4縦プリント作成画面 ==================== -->
+  <main id="viewPrint" class="container hidden">
+    <div class="no-print" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <button class="btn btn-outline btn-sm" onclick="App.goHome()">← ホームへ戻る</button>
+      <span class="pill-tag">A4縦・白背景・解答別ページ対応</span>
+    </div>
+
+    <div class="panel no-print">
+      <div class="print-controls">
+        <div class="form-group">
+          <label for="printPreset">プリントの種類</label>
+          <select id="printPreset" class="form-select">
+            <option value="basic">基本公式の確認</option>
+            <option value="rotated">向きが変わった図形</option>
+            <option value="external">高さが外にある図形</option>
+            <option value="composite">複合図形・複合立体</option>
+            <option value="formula">式を組み立てる問題</option>
+            <option value="check">到達度チェック</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="printGrade">学年</label>
+          <select id="printGrade" class="form-select">
+            <option value="all">4〜6年すべて</option>
+            <option value="4">4年生</option>
+            <option value="5">5年生</option>
+            <option value="6">6年生</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="printCount">問題数</label>
+          <select id="printCount" class="form-select">
+            <option value="4">4問</option>
+            <option value="6" selected>6問</option>
+            <option value="8">8問</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="printWithAnswer">解答ページ</label>
+          <select id="printWithAnswer" class="form-select">
+            <option value="yes" selected>解答ページを付ける</option>
+            <option value="no">問題のみ</option>
+          </select>
+        </div>
+        <button class="btn btn-outline" onclick="PrintModule.generate()">🔄 問題を作り直す</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨 印刷する（A4縦）</button>
+      </div>
+    </div>
+
+    <div id="printPreviewArea"></div>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* =========================================================================
+   TT-sensei「面積・体積ドリル」コアスクリプト
+   構成:
+   1. ユーティリティ & 安全な数式パーサー（eval禁止）
+   2. 学習カリキュラム定義（4〜6年生・全図形）
+   3. 数学的SVG作図エンジン（回転・反転・外側の高さ・直角記号・立体）
+   4. 問題自動生成エンジン & 内部検証（validateProblem）
+   5. 正誤判定 & 誤答診断エンジン
+   6. localStorage 学習記録管理
+   7. A4縦プリント生成モジュール
+   8. UIコントローラー（App）
+   ========================================================================= */
+
+// =========================================================================
+// 1. ユーティリティ & 安全な数式パーサー（eval不使用）
+// =========================================================================
+const MathUtil = {
+  randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  },
+  pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  },
+  round(num, digits = 4) {
+    const f = Math.pow(10, digits);
+    return Math.round(num * f) / f;
+  },
+  // 全部の形を1回ずつ出してから、次の周に入る
+  deal(list, n) {
+    const out = [];
+    while (list.length && out.length < n) {
+      const a = [...list];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      out.push(...a);
+    }
+    return out.slice(0, n);
+  },
+  nearlyEqual(a, b, eps = 1e-4) {
+    return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= eps;
+  },
+  /**
+   * 安全な数式評価関数（再帰下降パーサー・eval禁止）
+   * 対応演算子: + - * / ( ) および × ÷ ＋ －
+   */
+  evaluateExpression(exprStr) {
+    if (!exprStr || typeof exprStr !== 'string') return { ok: false, error: 'empty' };
+    const normalized = exprStr
+      .replace(/×/g, '*')
+      .replace(/÷/g, '/')
+      .replace(/＋/g, '+')
+      .replace(/[－−]/g, '-')
+      .replace(/（/g, '(')
+      .replace(/）/g, ')')
+      .replace(/\s+/g, '');
+
+    if (!/^[0-9+\-*/().]+$/.test(normalized)) {
+      return { ok: false, error: 'invalid_char' };
+    }
+
+    // トークン化
+    const tokens = [];
+    let i = 0;
+    while (i < normalized.length) {
+      const ch = normalized[i];
+      if (/[0-9.]/.test(ch)) {
+        let numStr = '';
+        while (i < normalized.length && /[0-9.]/.test(normalized[i])) {
+          numStr += normalized[i++];
+        }
+        if ((numStr.match(/\./g) || []).length > 1 || numStr === '.') {
+          return { ok: false, error: 'invalid_number' };
+        }
+        tokens.push({ type: 'num', value: parseFloat(numStr) });
+      } else {
+        tokens.push({ type: 'op', value: ch });
+        i++;
+      }
+    }
+
+    let pos = 0;
+    function peek() { return tokens[pos]; }
+    function consume() { return tokens[pos++]; }
+
+    function parseExpr() {
+      let left = parseTerm();
+      while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+        const op = consume().value;
+        const right = parseTerm();
+        left = op === '+' ? left + right : left - right;
+      }
+      return left;
+    }
+
+    function parseTerm() {
+      let left = parseFactor();
+      while (peek() && peek().type === 'op' && (peek().value === '*' || peek().value === '/')) {
+        const op = consume().value;
+        const right = parseFactor();
+        if (op === '/') {
+          if (Math.abs(right) < 1e-12) throw new Error('div_zero');
+          left = left / right;
+        } else {
+          left = left * right;
+        }
+      }
+      return left;
+    }
+
+    function parseFactor() {
+      const t = peek();
+      if (!t) throw new Error('unexpected_end');
+      if (t.type === 'op' && t.value === '(') {
+        consume();
+        const val = parseExpr();
+        if (!peek() || peek().value !== ')') throw new Error('unclosed_paren');
+        consume();
+        return val;
+      }
+      if (t.type === 'op' && t.value === '-') {
+        consume();
+        return -parseFactor();
+      }
+      if (t.type === 'num') {
+        consume();
+        return t.value;
+      }
+      throw new Error('unexpected_token');
+    }
+
+    try {
+      const value = parseExpr();
+      if (pos !== tokens.length || !Number.isFinite(value)) {
+        return { ok: false, error: 'trailing_tokens' };
+      }
+      return { ok: true, value: MathUtil.round(value, 6), tokens };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  }
+};
+
+// =========================================================================
+// 2. カリキュラム定義（4〜6年生）
+// =========================================================================
+const SHAPES = [
+  // 4年生：面積の基礎
+  { id: 'rectangle', name: '長方形', category: 'area', grade: 4, sub: 'たて×よこ' },
+  { id: 'square', name: '正方形', category: 'area', grade: 4, sub: '1辺×1辺' },
+  { id: 'unit_area', name: '面積の単位換算', category: 'area', grade: 4, sub: '㎠・㎡・a・ha・㎢' },
+  { id: 'composite_area_g4', name: '組み合わせた図形', category: 'area', grade: 4, sub: 'L字・凸・凹・階段・穴あき' },
+  // 5年生：面積の発展・体積の基礎
+  { id: 'triangle', name: '三角形', category: 'area', grade: 5, sub: '底辺×高さ÷2' },
+  { id: 'parallelogram', name: '平行四辺形', category: 'area', grade: 5, sub: '底辺×高さ' },
+  { id: 'trapezoid', name: '台形', category: 'area', grade: 5, sub: '(上底+下底)×高さ÷2' },
+  { id: 'rhombus', name: 'ひし形', category: 'area', grade: 5, sub: '対角線×対角線÷2' },
+  { id: 'quad_general', name: 'いろいろな四角形', category: 'area', grade: 5, sub: '2つの三角形に分ける' },
+  { id: 'pentagon', name: '五角形', category: 'area', grade: 5, sub: '長方形と三角形に分ける' },
+  { id: 'kite', name: 'たこの形', category: 'area', grade: 5, sub: '対角線を使う' },
+  { id: 'path_area', name: '道のある土地', category: 'area', grade: 5, sub: '道を寄せて考える' },
+  { id: 'cuboid', name: '直方体', category: 'volume', grade: 5, sub: 'たて×よこ×高さ' },
+  { id: 'cube', name: '立方体', category: 'volume', grade: 5, sub: '1辺×1辺×1辺' },
+  { id: 'unit_volume', name: '体積の単位換算', category: 'volume', grade: 5, sub: '㎤・㎥・L' },
+  { id: 'composite_volume_g5', name: '組み合わせた立体', category: 'volume', grade: 5, sub: 'L字・凸・凹・階段' },
+  // 6年生：円・角柱・円柱
+  { id: 'circle', name: '円', category: 'area', grade: 6, sub: '半径×半径×3.14' },
+  { id: 'composite_circle_g6', name: '円を使った図形', category: 'area', grade: 6, sub: 'ドーナツ・葉っぱ・トラックなど' },
+  { id: 'prism_tri', name: '三角柱', category: 'volume', grade: 6, sub: '底面積×高さ' },
+  { id: 'cylinder', name: '円柱', category: 'volume', grade: 6, sub: '底面積×高さ' },
+  { id: 'prism_various', name: 'いろいろな角柱', category: 'volume', grade: 6, sub: '台形・五角形などの底面' },
+  { id: 'cylinder_various', name: '円柱の仲間', category: 'volume', grade: 6, sub: '半円柱・つつの形' }
+];
+
+const LEVELS = [
+  { lv: 1, title: 'Lv.1 基本公式', desc: '標準の向きで公式を確認' },
+  { lv: 2, title: 'Lv.2 向きの変化', desc: '回転・反転＋使う長さ選択' },
+  { lv: 3, title: 'Lv.3 外側の高さ', desc: '不要な情報・外側の高さ＋式作成' },
+  { lv: 4, title: 'Lv.4 複合・分割', desc: '分け方を選ぶ＋式作成' },
+  { lv: 5, title: 'Lv.5 逆算・応用', desc: '未知の長さ(？)を求める' }
+];
+
+const UNIT_LABELS = {
+  cm: 'cm', m: 'm', km: 'km',
+  cm2: '㎠', m2: '㎡', a: 'a', ha: 'ha', km2: '㎢',
+  cm3: '㎤', m3: '㎥', L: 'L'
+};
+
+// =========================================================================
+// 3. 数学的SVG作図エンジン（ShapeRenderer）
+//    - 頂点・底辺・高さ・垂直関係を先に数学的に構築してから描画
+//    - 回転/反転後も寸法ラベルは常に水平かつ法線方向にオフセット配置
+// =========================================================================
+const ShapeRenderer = {
+  /**
+   * 2D点変換（回転・反転・傾斜）
+   */
+  transformPoint(pt, orientation) {
+    let { x, y } = pt;
+    switch (orientation) {
+      case 'rot90':  return { x: -y, y: x };
+      case 'rot180': return { x: -x, y: -y };
+      case 'rot270': return { x: y, y: -x };
+      case 'flipH':  return { x: -x, y: y };
+      case 'flipV':  return { x: x, y: -y };
+      case 'tilt': {
+        const rad = 22 * Math.PI / 180;
+        return {
+          x: x * Math.cos(rad) - y * Math.sin(rad),
+          y: x * Math.sin(rad) + y * Math.cos(rad)
+        };
+      }
+      default: return { x, y };
+    }
+  },
+
+  /**
+   * 点群をSVG viewBox(440x270)に自動フィットさせるスケーラーを生成
+   */
+  createScaler(points, W = 440, H = 270, pad = 48) {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    points.forEach(p => {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    });
+    const bw = Math.max(maxX - minX, 1);
+    const bh = Math.max(maxY - minY, 1);
+    const scale = Math.min((W - pad * 2) / bw, (H - pad * 2) / bh);
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    return {
+      map: (p) => ({
+        x: W / 2 + (p.x - cx) * scale,
+        y: H / 2 - (p.y - cy) * scale // 数学座標(上+Y)をSVG座標(下+Y)へ
+      }),
+      scale
+    };
+  },
+
+  /**
+   * 正確な直角記号（∟）のSVGパスを生成
+   * foot: 垂線の足, dirA: 底辺方向の単位ベクトル(SVG座標), dirB: 高さ方向の単位ベクトル(SVG座標)
+   */
+  rightAngleSVG(foot, pA, pB, size = 11, color = '#0f766e') {
+    const vA = { x: pA.x - foot.x, y: pA.y - foot.y };
+    const lenA = Math.hypot(vA.x, vA.y) || 1;
+    const uA = { x: vA.x / lenA, y: vA.y / lenA };
+
+    const vB = { x: pB.x - foot.x, y: pB.y - foot.y };
+    const lenB = Math.hypot(vB.x, vB.y) || 1;
+    const uB = { x: vB.x / lenB, y: vB.y / lenB };
+
+    const q1 = { x: foot.x + uA.x * size, y: foot.y + uA.y * size };
+    const q2 = { x: q1.x + uB.x * size, y: q1.y + uB.y * size };
+    const q3 = { x: foot.x + uB.x * size, y: foot.y + uB.y * size };
+    return `<polyline points="${q1.x.toFixed(1)},${q1.y.toFixed(1)} ${q2.x.toFixed(1)},${q2.y.toFixed(1)} ${q3.x.toFixed(1)},${q3.y.toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.8"/>`;
+  },
+
+  /**
+   * 線分の中点から法線方向にオフセットした水平ラベルを描画（重なり防止）
+   */
+  labelSVG(p1, p2, text, offset = 18, color = '#1e293b', isHighlight = false) {
+    const mx = (p1.x + p2.x) / 2;
+    const my = (p1.y + p2.y) / 2;
+    const dx = p2.x - p1.x;
+    const dy = p2.y - p1.y;
+    const len = Math.hypot(dx, dy) || 1;
+    // 法線ベクトル
+    const nx = -dy / len;
+    const ny = dx / len;
+    const lx = mx + nx * offset;
+    const ly = my + ny * offset;
+    const fill = isHighlight ? '#d97706' : color;
+    const weight = isHighlight ? '800' : '700';
+    return `<text x="${lx.toFixed(1)}" y="${(ly + 5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="${weight}" fill="${fill}" style="paint-order:stroke;stroke:#ffffff;stroke-width:5px;stroke-linejoin:round;">${text}</text>`;
+  },
+
+  /**
+   * メイン描画エントリーポイント
+   */
+  render(prob, options = {}) {
+    const highlight = options.highlight || 'none'; // 'none' | 'hint' | 'explain' | 'split_v' | 'split_h' | 'subtract'
+    const printMode = !!options.printMode;
+    const d = prob.svgData;
+    if (!d) return '';
+    if (['figure', 'prism', 'tube'].includes(d.type)) return renderExtra(prob, highlight, printMode);
+
+    const strokeMain = printMode ? '#000000' : '#1e293b';
+    const fillMain = printMode ? '#f8fafc' : '#e0f2fe';
+    const strokeAux = printMode ? '#333333' : '#0f766e';
+    const strokeExt = printMode ? '#666666' : '#94a3b8';
+
+    // 単位換算など図形カード表示の場合
+    if (d.type === 'unit_card') {
+      return `<svg viewBox="0 0 440 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="36" width="360" height="148" rx="16" fill="${printMode ? '#fff' : '#f0fdfa'}" stroke="${strokeAux}" stroke-width="2.5"/>
+        <text x="220" y="96" text-anchor="middle" font-size="28" font-weight="800" fill="${strokeMain}">${d.fromText}</text>
+        <text x="220" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="${strokeAux}">＝  ？ ${d.toUnitLabel}</text>
+        <text x="220" y="164" text-anchor="middle" font-size="13" fill="#64748b">${d.hintNote || ''}</text>
+      </svg>`;
+    }
+
+    // 2D多角形系（長方形・正方形・三角形・平行四辺形・台形・ひし形・L字）
+    if (d.type === 'polygon2d') {
+      const ori = prob.orientation || 'standard';
+      const rawPts = [...d.vertices];
+      if (d.heightLine) rawPts.push(d.heightLine.from, d.heightLine.to);
+      if (d.extLine) rawPts.push(d.extLine.from, d.extLine.to);
+      if (d.diagonals) d.diagonals.forEach(dg => rawPts.push(dg.from, dg.to));
+
+      const tPts = rawPts.map(p => this.transformPoint(p, ori));
+      const scaler = this.createScaler(tPts);
+      const mapPt = (p) => scaler.map(this.transformPoint(p, ori));
+
+      const verts = d.vertices.map(mapPt);
+      const polyPoints = verts.map(v => `${v.x.toFixed(1)},${v.y.toFixed(1)}`).join(' ');
+
+      let svg = `<svg viewBox="0 0 440 270" xmlns="http://www.w3.org/2000/svg">`;
+      // 本体
+      svg += `<polygon points="${polyPoints}" fill="${fillMain}" stroke="${strokeMain}" stroke-width="2.5" stroke-linejoin="round"/>`;
+
+      // L字・複合図形の分割線プレビュー
+      if (d.splits && (highlight === 'split_v' || highlight === 'split_h' || highlight === 'subtract' || highlight === 'explain')) {
+        const key = highlight === 'explain' ? (d.defaultSplit || 'split_v') : highlight;
+        const sp = d.splits[key];
+        if (sp) {
+          const p1 = mapPt(sp.from), p2 = mapPt(sp.to);
+          svg += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="#d97706" stroke-width="2.8" stroke-dasharray="6,4"/>`;
+        }
+      }
+
+      // 対角線（ひし形）
+      if (d.diagonals) {
+        d.diagonals.forEach((dg, idx) => {
+          const p1 = mapPt(dg.from), p2 = mapPt(dg.to);
+          const col = (highlight === 'hint' || highlight === 'explain') ? '#d97706' : strokeAux;
+          svg += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${col}" stroke-width="2" stroke-dasharray="6,4"/>`;
+          if (dg.label) {
+            svg += this.labelSVG(p1, p2, dg.label, idx === 0 ? -16 : 18, col, highlight !== 'none');
+          }
+        });
+        // 中心に直角記号
+        if (d.centerRightAngle) {
+          const c = mapPt(d.centerRightAngle.foot);
+          const a = mapPt(d.centerRightAngle.pA);
+          const b = mapPt(d.centerRightAngle.pB);
+          svg += this.rightAngleSVG(c, a, b, 10, strokeAux);
+        }
+      }
+
+      // 底辺の延長線（外側の高さ用）
+      if (d.extLine) {
+        const p1 = mapPt(d.extLine.from), p2 = mapPt(d.extLine.to);
+        svg += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${strokeExt}" stroke-width="1.8" stroke-dasharray="4,4"/>`;
+      }
+
+      // 高さの垂線（破線＋直角記号）
+      if (d.heightLine) {
+        const hFrom = mapPt(d.heightLine.from);
+        const hTo = mapPt(d.heightLine.to);
+        const hCol = (highlight === 'hint' || highlight === 'explain') ? '#d97706' : strokeAux;
+        svg += `<line x1="${hFrom.x.toFixed(1)}" y1="${hFrom.y.toFixed(1)}" x2="${hTo.x.toFixed(1)}" y2="${hTo.y.toFixed(1)}" stroke="${hCol}" stroke-width="2.2" stroke-dasharray="6,4"/>`;
+        if (d.heightLine.raRef) {
+          const refPt = mapPt(d.heightLine.raRef);
+          svg += this.rightAngleSVG(hTo, refPt, hFrom, 11, hCol);
+        }
+        if (d.heightLine.label) {
+          svg += this.labelSVG(hFrom, hTo, d.heightLine.label, d.heightLine.offset || 20, hCol, highlight !== 'none');
+        }
+      }
+
+      // 角の直角記号（長方形・正方形・直角三角形・L字）
+      if (d.cornerRightAngles) {
+        d.cornerRightAngles.forEach(ra => {
+          svg += this.rightAngleSVG(mapPt(ra.foot), mapPt(ra.pA), mapPt(ra.pB), 10, strokeMain);
+        });
+      }
+
+      // 辺の寸法ラベル
+      if (d.edgeLabels) {
+        d.edgeLabels.forEach(el => {
+          const p1 = mapPt(el.from), p2 = mapPt(el.to);
+          const isHl = (highlight === 'hint' || highlight === 'explain') && !el.isDummy;
+          const col = el.isDummy ? '#64748b' : strokeMain;
+          svg += this.labelSVG(p1, p2, el.text, el.offset || 18, col, isHl);
+        });
+      }
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // 円・半円・おうぎ形・円複合
+    if (d.type === 'circle2d') {
+      const cx = 220, cy = 135, r = 82;
+      let svg = `<svg viewBox="0 0 440 270" xmlns="http://www.w3.org/2000/svg">`;
+      if (d.variant === 'full') {
+        svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fillMain}" stroke="${strokeMain}" stroke-width="2.5"/>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${strokeMain}"/>`;
+        if (d.showDiameter) {
+          svg += `<line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="${strokeAux}" stroke-width="2.2" stroke-dasharray="6,4"/>`;
+          svg += this.labelSVG({ x: cx - r, y: cy }, { x: cx + r, y: cy }, d.dimText, -16, strokeAux, highlight !== 'none');
+        } else {
+          svg += `<line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="${strokeAux}" stroke-width="2.2" stroke-dasharray="6,4"/>`;
+          svg += this.labelSVG({ x: cx, y: cy }, { x: cx + r, y: cy }, d.dimText, -16, strokeAux, highlight !== 'none');
+        }
+      } else if (d.variant === 'semi') {
+        const y0 = 175;
+        svg += `<path d="M ${cx - r} ${y0} A ${r} ${r} 0 0 1 ${cx + r} ${y0} Z" fill="${fillMain}" stroke="${strokeMain}" stroke-width="2.5"/>`;
+        svg += `<circle cx="${cx}" cy="${y0}" r="3.5" fill="${strokeMain}"/>`;
+        svg += this.labelSVG({ x: cx - r, y: y0 }, { x: cx + r, y: y0 }, d.dimText, 22, strokeMain, highlight !== 'none');
+      } else if (d.variant === 'quarter') {
+        const x0 = 170, y0 = 200, rq = 120;
+        svg += `<path d="M ${x0} ${y0} L ${x0 + rq} ${y0} A ${rq} ${rq} 0 0 0 ${x0} ${y0 - rq} Z" fill="${fillMain}" stroke="${strokeMain}" stroke-width="2.5"/>`;
+        svg += this.rightAngleSVG({ x: x0, y: y0 }, { x: x0 + rq, y: y0 }, { x: x0, y: y0 - rq }, 12, strokeMain);
+        svg += this.labelSVG({ x: x0, y: y0 }, { x: x0 + rq, y: y0 }, d.dimText, 22, strokeMain, highlight !== 'none');
+      }
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // 3D立体（立方体・直方体・三角柱・円柱・L字立体）
+    if (d.type === 'solid3d') {
+      return this.renderSolid3D(d, strokeMain, strokeAux, printMode, highlight);
+    }
+
+    return '';
+  },
+
+  /**
+   * 3D立体の見取り図（奥行き・隠れ破線・寸法ラベル）
+   */
+  renderSolid3D(d, strokeMain, strokeAux, printMode, highlight) {
+    const fFront = printMode ? '#ffffff' : '#e0f2fe';
+    const fTop   = printMode ? '#f1f5f9' : '#bae6fd';
+    const fSide  = printMode ? '#e2e8f0' : '#7dd3fc';
+    const hlCol  = (highlight === 'hint' || highlight === 'explain') ? '#d97706' : strokeMain;
+
+    let svg = `<svg viewBox="0 0 440 270" xmlns="http://www.w3.org/2000/svg">`;
+
+    if (d.solidType === 'box') {
+      // 直方体・立方体
+      const w = d.wPx || 150, h = d.hPx || 95, dx = d.dxPx || 52, dy = d.dyPx || -38;
+      const x0 = 115, y0 = 115;
+      // 前面: (x0,y0) -> (x0+w,y0) -> (x0+w,y0+h) -> (x0,y0+h)
+      // 隠れ線
+      svg += `<line x1="${x0}" y1="${y0+h}" x2="${x0+dx}" y2="${y0+h+dy}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+      svg += `<line x1="${x0+dx}" y1="${y0+dy}" x2="${x0+dx}" y2="${y0+h+dy}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+      svg += `<line x1="${x0+dx}" y1="${y0+h+dy}" x2="${x0+w+dx}" y2="${y0+h+dy}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+      // 面
+      svg += `<polygon points="${x0},${y0} ${x0+dx},${y0+dy} ${x0+w+dx},${y0+dy} ${x0+w},${y0}" fill="${fTop}" stroke="${strokeMain}" stroke-width="2" stroke-linejoin="round"/>`;
+      svg += `<polygon points="${x0+w},${y0} ${x0+w+dx},${y0+dy} ${x0+w+dx},${y0+h+dy} ${x0+w},${y0+h}" fill="${fSide}" stroke="${strokeMain}" stroke-width="2" stroke-linejoin="round"/>`;
+      svg += `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${fFront}" stroke="${strokeMain}" stroke-width="2.2"/>`;
+      // ラベル
+      svg += this.labelSVG({x:x0, y:y0+h}, {x:x0+w, y:y0+h}, d.lblW, 22, hlCol, highlight !== 'none');
+      svg += this.labelSVG({x:x0+w, y:y0+h}, {x:x0+w+dx, y:y0+h+dy}, d.lblD, 22, hlCol, highlight !== 'none');
+      svg += this.labelSVG({x:x0, y:y0}, {x:x0, y:y0+h}, d.lblH, -24, hlCol, highlight !== 'none');
+    } else if (d.solidType === 'prism_tri') {
+      // 三角柱（底面が直角三角形）
+      const x0 = 135, y0 = 195, bw = 130, bh = 55, H = 105;
+      // 下底面（奥の頂点 C）
+      const A = {x: x0, y: y0}, B = {x: x0 + bw, y: y0}, C = {x: x0 + 38, y: y0 - bh};
+      const A2 = {x: A.x, y: A.y - H}, B2 = {x: B.x, y: B.y - H}, C2 = {x: C.x, y: C.y - H};
+      // 隠れ線
+      svg += `<line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+      svg += `<line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+      svg += `<line x1="${C.x}" y1="${C.y}" x2="${C2.x}" y2="${C2.y}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+      // 前面と上面
+      svg += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${B2.x},${B2.y} ${A2.x},${A2.y}" fill="${fFront}" stroke="${strokeMain}" stroke-width="2.2"/>`;
+      svg += `<polygon points="${A2.x},${A2.y} ${B2.x},${B2.y} ${C2.x},${C2.y}" fill="${fTop}" stroke="${strokeMain}" stroke-width="2.2"/>`;
+      // 底面の高さ補助線（上面に表示して見やすく）
+      const foot = {x: C2.x, y: A2.y};
+      svg += `<line x1="${C2.x}" y1="${C2.y}" x2="${foot.x}" y2="${foot.y}" stroke="${strokeAux}" stroke-width="2" stroke-dasharray="5,4"/>`;
+      svg += this.rightAngleSVG(foot, B2, C2, 9, strokeAux);
+      // ラベル
+      svg += this.labelSVG(A, B, d.lblBase, 22, hlCol, highlight !== 'none');
+      svg += this.labelSVG(C2, foot, d.lblTriH, 24, strokeAux, highlight !== 'none');
+      svg += this.labelSVG(B, B2, d.lblPrismH, 26, hlCol, highlight !== 'none');
+    } else if (d.solidType === 'cylinder') {
+      // 円柱
+      const cx = 220, yTop = 75, yBot = 195, rx = 74, ry = 22;
+      // 下楕円の奥（破線）
+      svg += `<path d="M ${cx - rx} ${yBot} A ${rx} ${ry} 0 0 1 ${cx + rx} ${yBot}" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>`;
+      // 側面
+      svg += `<path d="M ${cx - rx} ${yTop} L ${cx - rx} ${yBot} A ${rx} ${ry} 0 0 0 ${cx + rx} ${yBot} L ${cx + rx} ${yTop} Z" fill="${fFront}" stroke="${strokeMain}" stroke-width="2.2"/>`;
+      // 上面
+      svg += `<ellipse cx="${cx}" cy="${yTop}" rx="${rx}" ry="${ry}" fill="${fTop}" stroke="${strokeMain}" stroke-width="2.2"/>`;
+      svg += `<circle cx="${cx}" cy="${yTop}" r="3" fill="${strokeMain}"/>`;
+      // 半径または直径
+      if (d.showDiameter) {
+        svg += `<line x1="${cx - rx}" y1="${yTop}" x2="${cx + rx}" y2="${yTop}" stroke="${strokeAux}" stroke-width="2" stroke-dasharray="5,4"/>`;
+        svg += this.labelSVG({x: cx - rx, y: yTop}, {x: cx + rx, y: yTop}, d.lblRad, -18, strokeAux, highlight !== 'none');
+      } else {
+        svg += `<line x1="${cx}" y1="${yTop}" x2="${cx + rx}" y2="${yTop}" stroke="${strokeAux}" stroke-width="2" stroke-dasharray="5,4"/>`;
+        svg += this.labelSVG({x: cx, y: yTop}, {x: cx + rx, y: yTop}, d.lblRad, -16, strokeAux, highlight !== 'none');
+      }
+      svg += this.labelSVG({x: cx + rx, y: yTop}, {x: cx + rx, y: yBot}, d.lblH, 28, hlCol, highlight !== 'none');
+    } else if (d.solidType === 'l_solid') {
+      // L字型の複合立体（手前のL字面＋奥行き）
+      const dx = 48, dy = -34;
+      const pts = [
+        {x: 110, y: 215}, {x: 270, y: 215}, {x: 270, y: 155},
+        {x: 185, y: 155}, {x: 185, y: 95},  {x: 110, y: 95}
+      ];
+      const back = pts.map(p => ({x: p.x + dx, y: p.y + dy}));
+      // 上面2つ・右面2つ
+      svg += `<polygon points="${pts[5].x},${pts[5].y} ${back[5].x},${back[5].y} ${back[4].x},${back[4].y} ${pts[4].x},${pts[4].y}" fill="${fTop}" stroke="${strokeMain}" stroke-width="2"/>`;
+      svg += `<polygon points="${pts[3].x},${pts[3].y} ${back[3].x},${back[3].y} ${back[2].x},${back[2].y} ${pts[2].x},${pts[2].y}" fill="${fTop}" stroke="${strokeMain}" stroke-width="2"/>`;
+      svg += `<polygon points="${pts[4].x},${pts[4].y} ${back[4].x},${back[4].y} ${back[3].x},${back[3].y} ${pts[3].x},${pts[3].y}" fill="${fSide}" stroke="${strokeMain}" stroke-width="2"/>`;
+      svg += `<polygon points="${pts[2].x},${pts[2].y} ${back[2].x},${back[2].y} ${back[1].x},${back[1].y} ${pts[1].x},${pts[1].y}" fill="${fSide}" stroke="${strokeMain}" stroke-width="2"/>`;
+      // 前面L字
+      svg += `<polygon points="${pts.map(p=>`${p.x},${p.y}`).join(' ')}" fill="${fFront}" stroke="${strokeMain}" stroke-width="2.2" stroke-linejoin="round"/>`;
+      // 分割プレビュー
+      if (highlight === 'split_v' || highlight === 'explain') {
+        svg += `<line x1="185" y1="155" x2="185" y2="215" stroke="#d97706" stroke-width="2.8" stroke-dasharray="5,4"/>`;
+      } else if (highlight === 'split_h') {
+        svg += `<line x1="110" y1="155" x2="185" y2="155" stroke="#d97706" stroke-width="2.8" stroke-dasharray="5,4"/>`;
+      }
+      // ラベル
+      svg += this.labelSVG(pts[0], pts[1], d.lblW, 22, hlCol, highlight !== 'none');
+      svg += this.labelSVG(pts[5], pts[0], d.lblH, -24, hlCol, highlight !== 'none');
+      svg += this.labelSVG(pts[5], pts[4], d.lblW1, -14, hlCol, highlight !== 'none');
+      svg += this.labelSVG(pts[2], pts[1], d.lblH2, 22, hlCol, highlight !== 'none');
+      svg += this.labelSVG(pts[1], back[1], d.lblD, 24, hlCol, highlight !== 'none');
+    }
+
+    svg += `</svg>`;
+    return svg;
+  }
+};
+
+// =========================================================================
+// 追加図形：いろいろな形（座標は上が+Y。回転・反転してもそのまま描ける）
+// =========================================================================
+const P = (x, y) => ({ x, y });
+const poly = (...a) => a.map(p => P(p[0], p[1]));
+const arc = (cx, cy, r, from, to) => {
+  const n = Math.max(8, Math.ceil(Math.abs(to - from) / 5));
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const t = (from + (to - from) * i / n) * Math.PI / 180;
+    return { x: cx + r * Math.cos(t), y: cy + r * Math.sin(t), s: true };
+  });
+};
+const dim = (a, b, t) => ({ a: P(a[0], a[1]), b: P(b[0], b[1]), t: t + 'cm' });
+const seg = (a, b) => ({ a: P(a[0], a[1]), b: P(b[0], b[1]) });
+const ra = (f, a, b) => ({ f: P(f[0], f[1]), a: P(a[0], a[1]), b: P(b[0], b[1]) });
+const R = MathUtil.randInt;
+
+const ExtraShapes = {
+  has(id) {
+    return ['composite_area_g4', 'composite_volume_g5', 'composite_circle_g6', 'quad_general', 'pentagon', 'kite', 'path_area', 'prism_various', 'cylinder_various'].includes(id);
+  },
+
+  // L字・凸・凹・階段・くりぬき（面積と立体で共通）
+  blocks(noHole) {
+    const kind = MathUtil.pick(noHole ? ['L', 'T', 'U', 'step'] : ['L', 'T', 'U', 'step', 'hole']);
+    const a = R(3, 5), b = R(3, 5), c = R(3, 5), h = R(3, 5), k = R(2, 4);
+    if (kind === 'L') {
+      const W = a + b, H = h + k;
+      return { name: 'L字の', pts: poly([0,0],[W,0],[W,k],[a,k],[a,H],[0,H]),
+        dims: [dim([0,0],[W,0],W), dim([0,0],[0,H],H), dim([0,H],[a,H],a), dim([W,0],[W,k],k)],
+        aux: [seg([a,0],[a,k])], f: `${a}*${H}+${b}*${k}`, alt: [`${W}*${k}+${a}*${h}`, `${W}*${H}-${b}*${h}`], tip: '2つの長方形に分ける' };
+    }
+    if (kind === 'T') {
+      const W = a + b + c, H = k + h;
+      return { name: '凸の形の', pts: poly([0,0],[W,0],[W,k],[a+b,k],[a+b,H],[a,H],[a,k],[0,k]),
+        dims: [dim([0,0],[W,0],W), dim([W,0],[W,k],k), dim([a,H],[a+b,H],b), dim([a+b,k],[a+b,H],h)],
+        aux: [seg([a,k],[a+b,k])], f: `${W}*${k}+${b}*${h}`, alt: [`${a}*${k}+${b}*${H}+${c}*${k}`, `${W}*${H}-${a}*${h}-${c}*${h}`], tip: '上の長方形と下の長方形に分ける' };
+    }
+    if (kind === 'U') {
+      const W = a + b + c, H = h + k;
+      return { name: '凹の形の', pts: poly([0,0],[W,0],[W,H],[a+b,H],[a+b,k],[a,k],[a,H],[0,H]),
+        dims: [dim([0,0],[W,0],W), dim([0,0],[0,H],H), dim([a,k],[a+b,k],b), dim([a+b,k],[a+b,H],h)],
+        aux: [seg([a,H],[a+b,H])], f: `${W}*${H}-${b}*${h}`, alt: [`${a}*${H}+${b}*${k}+${c}*${H}`], tip: '大きな長方形から、へこんだ部分をひく' };
+    }
+    if (kind === 'step') {
+      const W = a + b + c, s = R(2, 3);
+      return { name: '階段の形の', pts: poly([0,0],[W,0],[W,s],[a+b,s],[a+b,2*s],[a,2*s],[a,3*s],[0,3*s]),
+        dims: [dim([0,0],[W,0],W), dim([0,0],[0,3*s],3*s), dim([0,3*s],[a,3*s],a), dim([a,2*s],[a+b,2*s],b), dim([W,0],[W,s],s), dim([a+b,s],[a+b,2*s],s)],
+        aux: [seg([a,0],[a,2*s]), seg([a+b,0],[a+b,s])], f: `${a}*${3*s}+${b}*${2*s}+${c}*${s}`, alt: [`${W}*${s}+${a+b}*${s}+${a}*${s}`], tip: '3つの長方形に分ける' };
+    }
+    const W = a + b + c, H = h + k + 2;
+    return { name: '穴のあいた', pts: poly([0,0],[W,0],[W,H],[0,H]), hole: poly([a,2],[a+b,2],[a+b,2+k],[a,2+k]),
+      dims: [dim([0,0],[W,0],W), dim([0,0],[0,H],H), dim([a,2],[a+b,2],b), dim([a+b,2],[a+b,2+k],k)],
+      aux: [], f: `${W}*${H}-${b}*${k}`, alt: [`${a+c}*${H}+${b}*${H-k}`], tip: '全体の長方形から、穴の部分をひく' };
+  },
+
+  circle() {
+    const r = MathUtil.pick([2, 4, 6, 8, 10]), d = r * 2, h = r / 2;
+    const sq = poly([0,0],[d,0],[d,d],[0,d]);
+    const list = [
+      { n: '半円', paths: [arc(0,0,r,0,180)], dims: [dim([-r,0],[r,0],d)], f: `${r}*${r}*3.14/2`, tip: '円の半分' },
+      { n: 'おうぎ形（中心角90°）', paths: [[P(0,0), ...arc(0,0,r,0,90)]], dims: [dim([0,0],[r,0],r)], right: [ra([0,0],[r,0],[0,r])], f: `${r}*${r}*3.14/4`, tip: '円の4分の1' },
+      { n: '円を4分の3にした形', paths: [[P(0,0), ...arc(0,0,r,90,360)]], dims: [dim([0,0],[r,0],r)], right: [ra([0,0],[r,0],[0,r])], f: `${r}*${r}*3.14*3/4`, tip: '円の4分の3' },
+      { n: 'ドーナツ形の色のついた部分', paths: [arc(0,0,r,0,360), arc(0,0,h,0,360)], dims: [dim([0,0],[r,0],r), dim([0,0],[-h,0],h)], f: `${r}*${r}*3.14-${h}*${h}*3.14`, tip: '大きい円から小さい円をひく' },
+      { n: '正方形から円をくりぬいた部分', paths: [sq, arc(r,r,r,0,360)], dims: [dim([0,0],[d,0],d)], f: `${d}*${d}-${r}*${r}*3.14`, tip: '正方形から円をひく' },
+      { n: '正方形からおうぎ形を切り取った部分', paths: [[P(d,0), P(d,d), P(0,d), ...arc(0,0,d,90,0)]], dims: [dim([0,d],[d,d],d)], f: `${d}*${d}-${d}*${d}*3.14/4`, tip: '正方形から円の4分の1をひく' },
+      { n: '葉っぱの形', back: sq, paths: [[...arc(0,d,d,270,360), ...arc(d,0,d,90,180)]], dims: [dim([0,0],[d,0],d)], f: `${d}*${d}*3.14/4*2-${d}*${d}`, tip: 'おうぎ形2つ分から正方形をひく' },
+      { n: '陸上トラックの形', paths: [[...arc(d,r,r,-90,90), ...arc(0,r,r,90,270)]], dims: [dim([0,0],[d,0],d), dim([0,0],[0,d],d)], aux: [seg([0,0],[0,d]), seg([d,0],[d,d])], f: `${d}*${d}+${r}*${r}*3.14`, tip: '正方形と、半円2つ（円1つ分）に分ける' },
+      { n: '長方形と半円を合わせた形', paths: [[P(0,0), P(d,0), ...arc(r,r,r,0,180)]], dims: [dim([0,0],[d,0],d), dim([d,0],[d,r],r)], aux: [seg([0,r],[d,r])], f: `${d}*${r}+${r}*${r}*3.14/2`, tip: '長方形と半円に分ける' },
+      { n: '大きい半円から小さい半円2つを切り取った部分', paths: [[...arc(0,0,r,0,180), ...arc(-h,0,h,180,0), ...arc(h,0,h,180,0)]], dims: [dim([-r,0],[0,0],r), dim([0,0],[r,0],r)], f: `${r}*${r}*3.14/2-${h}*${h}*3.14`, tip: '小さい半円2つは、円1つ分' }
+    ];
+    return MathUtil.pick(list);
+  },
+
+  build(meta, level) {
+    const id = meta.id;
+    const ori = level === 1 ? 'standard' : MathUtil.pick(['standard', 'rot90', 'rot180', 'rot270', 'flipH', 'tilt']);
+    let data, f, name, tip, prompt, unit = 'cm2', orientation = ori, extraSteps = [], alt = [], splitOptions = null;
+
+    if (id === 'composite_area_g4') {
+      const s = this.blocks(false);
+      data = { type: 'figure', paths: s.hole ? [s.pts, s.hole] : [s.pts], dims: s.dims, aux: s.aux };
+      f = s.f; alt = s.alt || []; tip = s.tip; prompt = `この${s.name}図形の面積を求めましょう。`;
+      splitOptions = [{ id: 'split', label: '分けて足す' }, { id: 'subtract', label: '全体から引く' }];
+    } else if (id === 'composite_volume_g5') {
+      const s = this.blocks(true), depth = R(3, 6);
+      data = { type: 'prism', pts: s.pts, dims: s.dims, depth, depthText: depth + 'cm', aux: s.aux };
+      f = `(${s.f})*${depth}`; alt = (s.alt || []).map(x => `(${x})*${depth}`); tip = `手前の面の面積（${s.tip}）×奥行き`; unit = 'cm3';
+      splitOptions = [{ id: 'split', label: '手前の面を分けて足す' }, { id: 'subtract', label: '全体から引く' }];
+      orientation = 'standard'; prompt = `この${s.name}立体の体積を求めましょう。`;
+    } else if (id === 'composite_circle_g6') {
+      const c = this.circle();
+      data = { type: 'figure', paths: c.paths, back: c.back, dims: c.dims, aux: c.aux || [], right: c.right || [] };
+      f = c.f; tip = c.tip; prompt = `この${c.n}の面積を求めましょう。（円周率は3.14）`;
+      splitOptions = [{ id: 'split', label: '分けて足す' }, { id: 'subtract', label: '全体から引く' }, { id: 'part', label: '円の何分の一かで考える' }];
+    } else if (id === 'quad_general') {
+      const d = R(4, 7) * 2, h1 = R(3, 6), h2 = R(2, 5), x1 = R(2, d / 2), x2 = R(d / 2, d - 2);
+      data = { type: 'figure', paths: [poly([0,0],[x2,-h2],[d,0],[x1,h1])], lines: [seg([0,0],[d,0]), seg([x1,h1],[x1,0]), seg([x2,-h2],[x2,0])],
+        dims: [dim([0,0],[d,0],d), dim([x1,h1],[x1,0],h1), dim([x2,-h2],[x2,0],h2)], right: [ra([x1,0],[d,0],[x1,h1]), ra([x2,0],[0,0],[x2,-h2])] };
+      f = `${d}*${h1}/2+${d}*${h2}/2`; alt = [`${d}*(${h1}+${h2})/2`]; tip = '対角線で2つの三角形に分ける';
+      splitOptions = [{ id: 'split', label: '対角線で2つの三角形に分ける' }]; prompt = 'この四角形の面積を求めましょう。';
+    } else if (id === 'pentagon') {
+      const w = R(3, 6) * 2, h = R(3, 6), t = R(2, 5);
+      data = { type: 'figure', paths: [poly([0,0],[w,0],[w,h],[w/2,h+t],[0,h])], lines: [seg([w/2,h+t],[w/2,h])], aux: [seg([0,h],[w,h])],
+        dims: [dim([0,0],[w,0],w), dim([w,0],[w,h],h), dim([w/2,h+t],[w/2,h],t)], right: [ra([0,0],[w,0],[0,h]), ra([w,0],[0,0],[w,h]), ra([w/2,h],[w,h],[w/2,h+t])] };
+      f = `${w}*${h}+${w}*${t}/2`; tip = '長方形と三角形に分ける';
+      splitOptions = [{ id: 'split', label: '長方形と三角形に分ける' }]; prompt = 'この五角形の面積を求めましょう。';
+    } else if (id === 'kite') {
+      const w = R(2, 5) * 2, top = R(2, 4), bot = top + R(2, 4), H = top + bot;
+      data = { type: 'figure', paths: [poly([0,top],[-w/2,0],[0,-bot],[w/2,0])], lines: [seg([-w/2,0],[w/2,0]), seg([0,top],[0,-bot])],
+        dims: [dim([-w/2,0],[w/2,0],w), dim([0,top],[0,-bot],H)], right: [ra([0,0],[w/2,0],[0,top])] };
+      f = `${w}*${H}/2`; tip = '対角線が垂直な四角形は、対角線×対角線÷2'; prompt = 'このたこの形（2本の対角線が垂直）の面積を求めましょう。';
+    } else if (id === 'path_area') {
+      const W = R(8, 14), H = R(6, 10), w = R(1, 2), x = R(2, W - w - 2), y = R(2, H - w - 2);
+      const kind = MathUtil.pick(['one', 'cross', 'slant']);
+      const out = poly([0,0],[W,0],[W,H],[0,H]);
+      let roads, dims = [dim([0,0],[W,0],W), dim([0,0],[0,H],H)];
+      if (kind === 'slant') {
+        const x2 = R(2, W - w - 2);
+        roads = [poly([x,0],[x+w,0],[x2+w,H],[x2,H])];
+        dims.push(dim([x,0],[x+w,0],w)); f = `(${W}-${w})*${H}`; alt = [`${W}*${H}-${w}*${H}`];
+      } else {
+        roads = [poly([x,0],[x+w,0],[x+w,H],[x,H])];
+        dims.push(dim([x,H],[x+w,H],w)); f = `(${W}-${w})*${H}`; alt = [`${W}*${H}-${w}*${H}`];
+        if (kind === 'cross') { roads.push(poly([0,y],[W,y],[W,y+w],[0,y+w])); dims.push(dim([W,y],[W,y+w],w)); f = `(${W}-${w})*(${H}-${w})`; alt = [`${W}*${H}-${w}*${H}-${w}*${W}+${w}*${w}`]; }
+      }
+      data = { type: 'figure', paths: [out], roads, dims };
+      tip = '道をはしに寄せると、1つの長方形になる'; splitOptions = [{ id: 'move', label: '道をはしに寄せる' }, { id: 'subtract', label: '全体から道を引く' }]; prompt = '白い部分は道です。道をのぞいた畑の面積を求めましょう。';
+    } else if (id === 'prism_various') {
+      const depth = R(4, 9), h = R(2, 4) * 2, kind = MathUtil.pick(['trap', 'para', 'penta', 'rtri']);
+      let pts, dims, base, aux = [];
+      if (kind === 'trap') {
+        const t = R(3, 5), b = t + R(2, 4);
+        pts = poly([0,0],[b,0],[t,h],[0,h]); dims = [dim([0,0],[b,0],b), dim([0,h],[t,h],t), dim([0,0],[0,h],h)];
+        base = `(${t}+${b})*${h}/2`; name = '底面が台形の四角柱'; tip = '台形の面積×高さ';
+      } else if (kind === 'para') {
+        const b = R(5, 8), s = 3;
+        pts = poly([0,0],[b,0],[b+s,h],[s,h]); dims = [dim([0,0],[b,0],b), dim([s,h],[s,0],h)]; aux = [seg([s,h],[s,0])];
+        base = `${b}*${h}`; name = '底面が平行四辺形の四角柱'; tip = '平行四辺形の面積×高さ';
+      } else if (kind === 'penta') {
+        const w = R(3, 4) * 2, t = R(2, 4);
+        pts = poly([0,0],[w,0],[w,h],[w/2,h+t],[0,h]); dims = [dim([0,0],[w,0],w), dim([0,0],[0,h],h), dim([w/2,h+t],[w/2,h],t)];
+        aux = [seg([0,h],[w,h]), seg([w/2,h+t],[w/2,h])]; base = `${w}*${h}+${w}*${t}/2`; name = '底面が五角形の五角柱'; tip = '底面を長方形と三角形に分ける';
+      } else {
+        const b = R(4, 8);
+        pts = poly([0,0],[b,0],[0,h]); dims = [dim([0,0],[b,0],b), dim([0,0],[0,h],h)];
+        base = `${b}*${h}/2`; name = '横にねかせた三角柱'; tip = '三角形の面が底面';
+      }
+      data = { type: 'prism', pts, dims, aux, showAux: true, depth, depthText: depth + 'cm' };
+      f = `(${base})*${depth}`; unit = 'cm3'; orientation = 'standard'; prompt = `この${name}の体積を求めましょう。`;
+    } else { // cylinder_various
+      const r = MathUtil.pick([4, 6, 8]), len = R(4, 10), kind = MathUtil.pick(['half', 'quarter', 'tube']);
+      unit = 'cm3'; orientation = 'standard';
+      if (kind === 'tube') {
+        const s = r / 2;
+        data = { type: 'tube', r, s, len };
+        f = `(${r}*${r}*3.14-${s}*${s}*3.14)*${len}`; tip = '底面はドーナツ形'; prompt = 'このつつの形の体積を求めましょう。（円周率は3.14）';
+      } else if (kind === 'half') {
+        data = { type: 'prism', pts: arc(0,0,r,0,180), dims: [dim([-r,0],[r,0],r*2)], depth: len, depthText: len + 'cm' };
+        f = `${r}*${r}*3.14/2*${len}`; alt = [`${r*2}/2*${r*2}/2*3.14/2*${len}`]; tip = '半円の面積×高さ'; prompt = 'この半円柱の体積を求めましょう。（円周率は3.14）';
+      } else {
+        data = { type: 'prism', pts: [P(0,0), ...arc(0,0,r,0,90)], dims: [dim([0,0],[r,0],r), dim([0,0],[0,r],r)], depth: len, depthText: len + 'cm' };
+        f = `${r}*${r}*3.14/4*${len}`; tip = '円の4分の1の面積×高さ'; prompt = 'この立体（円柱を4つに分けた1つ）の体積を求めましょう。（円周率は3.14）';
+      }
+    }
+
+    const answer = MathUtil.round(MathUtil.evaluateExpression(f).value, 2);
+    const shown = f.replace(/\*/g, '×').replace(/\//g, '÷').replace(/\+/g, '＋').replace(/-/g, '−');
+    const cards = [...(f.match(/\d+(\.\d+)?/g) || []).map(Number), ...((data.dims || []).map(d => parseFloat(d.t)))];
+    return {
+      id: `${id}-${Date.now()}`, category: meta.category, grade: meta.grade, shape: id, shapeName: meta.name,
+      level, orientation, questionType: level >= 3 ? 'formula_and_answer' : 'answer_only',
+      prompt, svgData: data, cards: [...new Set(cards)], splitOptions: level >= 3 ? splitOptions : null,
+      expected: { formula: f, acceptedFormulas: alt, answer, unit, requiredLengths: [] },
+      explanation: { concept: tip, steps: [tip, `${shown} ＝ ${answer}`, `答え：${answer}${UNIT_LABELS[unit]}`] }
+    };
+  }
+};
+
+// =========================================================================
+// 追加図形の描画
+// =========================================================================
+const inPoly = (p, v) => v.reduce((c, a, i) => {
+  const b = v[(i + 1) % v.length];
+  return ((a.y > p.y) !== (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) ? !c : c;
+}, false);
+const xy = p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+const pathD = v => 'M' + v.map(xy).join('L') + 'Z';
+const line = (a, b, col, w = 2, dash = '6,4') => `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
+
+// 寸法の数字は図形の外側へ置く
+function figLabel(a, b, text, outline, color) {
+  const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+  let nx = -(b.y - a.y) / len, ny = (b.x - a.x) / len;
+  if (inPoly({ x: m.x + nx * 4, y: m.y + ny * 4 }, outline) && !inPoly({ x: m.x - nx * 4, y: m.y - ny * 4 }, outline)) { nx = -nx; ny = -ny; }
+  const off = 13 + Math.abs(nx) * text.length * 3.5;
+  return `<text x="${(m.x + nx * off).toFixed(1)}" y="${(m.y + ny * off + 5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="${color}" style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;">${text}</text>`;
+}
+
+function renderExtra(prob, highlight, printMode) {
+  const d = prob.svgData;
+  const ink = printMode ? '#000000' : '#1e293b', aux = printMode ? '#333333' : '#0f766e';
+  const fill = printMode ? '#e2e8f0' : '#bae6fd', front = printMode ? '#ffffff' : '#e0f2fe';
+  const showHint = highlight !== 'none';
+  const open = '<svg viewBox="0 0 440 270" xmlns="http://www.w3.org/2000/svg">';
+
+  if (d.type === 'tube') {
+    const cx = 215, rx = 90, ry = 30, ix = rx / 2, iy = ry / 2, top = 70, bot = 70 + 14 * d.len;
+    const y2 = Math.min(bot, 210);
+    return open +
+      `<path d="M${cx-rx} ${top}L${cx-rx} ${y2}A${rx} ${ry} 0 0 0 ${cx+rx} ${y2}L${cx+rx} ${top}Z" fill="${front}" stroke="${ink}" stroke-width="2.2"/>` +
+      `<ellipse cx="${cx}" cy="${top}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${ink}" stroke-width="2.2"/>` +
+      `<ellipse cx="${cx}" cy="${top}" rx="${ix}" ry="${iy}" fill="#fff" stroke="${ink}" stroke-width="2.2"/>` +
+      line(P(cx, top), P(cx + ix, top), aux) + line(P(cx, top), P(cx - rx, top), aux) +
+      `<text x="${cx - 68}" y="${top - 36}" text-anchor="middle" font-size="15" font-weight="700" fill="${ink}">外側の半径 ${d.r}cm</text>` +
+      `<text x="${cx + 78}" y="${top - 36}" text-anchor="middle" font-size="15" font-weight="700" fill="${ink}">内側の半径 ${d.s}cm</text>` +
+      `<text x="${cx + rx + 30}" y="${(top + y2) / 2}" text-anchor="middle" font-size="15" font-weight="700" fill="${ink}">${d.len}cm</text></svg>`;
+  }
+
+  const isPrism = d.type === 'prism';
+  const tr = p => ({ ...ShapeRenderer.transformPoint(p, prob.orientation), s: p.s });
+  const outer = (isPrism ? d.pts : d.paths[0]).map(tr);
+  let all = [...outer, ...(d.back || []).map(tr)];
+  let off = null;
+  if (isPrism) {
+    const xs = d.pts.map(p => p.x), ys = d.pts.map(p => p.y);
+    const size = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+    const k = Math.min(Math.max(d.depth, size * 0.4), size * 1.1);
+    off = P(k * 0.55, k * 0.4);
+    all = all.concat(outer.map(p => P(p.x + off.x, p.y + off.y)));
+  }
+  const sc = ShapeRenderer.createScaler(all, 440, 270, 40);
+  const M = p => ({ ...sc.map(tr(p)), s: p.s });
+  const V = outer.map(sc.map);
+  let svg = open;
+
+  if (isPrism) {
+    const back = p => sc.map(P(p.x + off.x, p.y + off.y));
+    const n = outer.length;
+    const vis = outer.map((a, i) => { const b = outer[(i + 1) % n]; return (b.y - a.y) * off.x - (b.x - a.x) * off.y > 1e-9; });
+    const smooth = i => outer[i].s && outer[(i + 1) % n].s;
+    const order = outer.map((a, i) => i).filter(i => vis[i]).sort((i, j) => {
+      const key = k => (outer[k].x + outer[(k + 1) % n].x) * off.x + (outer[k].y + outer[(k + 1) % n].y) * off.y;
+      return key(i) - key(j);
+    });
+    order.forEach(i => {
+      const a = outer[i], b = outer[(i + 1) % n];
+      const q = [sc.map(a), sc.map(b), back(b), back(a)];
+      svg += `<path d="${pathD(q)}" fill="${fill}" stroke="${smooth(i) ? fill : ink}" stroke-width="${smooth(i) ? 0.8 : 2}" stroke-linejoin="round"/>`;
+      if (smooth(i)) {
+        svg += line(q[3], q[2], ink, 2, 'none');
+        if (!vis[(i + n - 1) % n]) svg += line(q[0], q[3], ink, 2, 'none');
+        if (!vis[(i + 1) % n]) svg += line(q[1], q[2], ink, 2, 'none');
+      }
+    });
+    svg += `<path d="${pathD(V)}" fill="${front}" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    // 奥行きは、いちばん右下の角から
+    let c = 0;
+    outer.forEach((p, i) => { if (p.x - p.y > outer[c].x - outer[c].y) c = i; });
+    svg += figLabel(V[c], back(outer[c]), d.depthText, V, ink);
+  } else {
+    if (d.back) svg += `<path d="${pathD(d.back.map(M))}" fill="#fff" stroke="${ink}" stroke-width="1.6"/>`;
+    svg += `<path d="${d.paths.map(v => pathD(v.map(M))).join('')}" fill="${fill}" fill-rule="evenodd" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    (d.roads || []).forEach(v => { svg += `<path d="${pathD(v.map(M))}" fill="#fff" stroke="${ink}" stroke-width="1.5"/>`; });
+    // 道が交わる所の内側の線を消す
+    if ((d.roads || []).length === 2) {
+      const [a, b] = d.roads;
+      svg += `<path d="${pathD([P(a[0].x, b[0].y), P(a[1].x, b[0].y), P(a[1].x, b[2].y), P(a[0].x, b[2].y)].map(M))}" fill="#fff"/>`;
+    }
+  }
+
+  (d.lines || []).forEach(l => { svg += line(M(l.a), M(l.b), aux); });
+  if (showHint || d.showAux) (d.aux || []).forEach(l => { svg += line(M(l.a), M(l.b), d.showAux && !showHint ? aux : '#d97706', 2.4); });
+  (d.right || []).forEach(r => { svg += ShapeRenderer.rightAngleSVG(M(r.f), M(r.a), M(r.b), 9, aux); });
+  d.dims.forEach(m => {
+    const a = M(m.a), b = M(m.b);
+    // 円の半径など、図形の内側の長さは点線を引く
+    if (!isPrism && inPoly({ x: (a.x + b.x) / 2 + 0.3, y: (a.y + b.y) / 2 + 0.3 }, V) && inPoly({ x: (a.x + b.x) / 2 - 0.3, y: (a.y + b.y) / 2 - 0.3 }, V)) svg += line(a, b, aux, 1.8);
+    svg += figLabel(a, b, m.t, V, showHint ? '#b45309' : ink);
+  });
+  return svg + '</svg>';
+}
+
+// =========================================================================
+// 4. 問題自動生成エンジン & 内部検証（validateProblem）
+// =========================================================================
+const ProblemGenerator = {
+  lastSignature: '',
+
+  /**
+   * 指定された図形・レベルで問題を1問生成し、必ずvalidateProblemで検証する
+   */
+  generate(shapeId, level = 1) {
+    for (let attempt = 0; attempt < 15; attempt++) {
+      const prob = this._build(shapeId, level);
+      if (this.validateProblem(prob)) {
+        const sig = `${prob.shape}-${prob.level}-${prob.orientation}-${prob.expected.answer}`;
+        if (sig !== this.lastSignature || attempt > 8) {
+          this.lastSignature = sig;
+          return prob;
+        }
+      }
+    }
+    return this._build('rectangle', 1);
+  },
+
+  /**
+   * 内部検証：数式評価・正解値・単位・図形データの整合性を確認
+   */
+  validateProblem(prob) {
+    if (!prob || !prob.expected || !prob.svgData || !prob.prompt) return false;
+    const ev = MathUtil.evaluateExpression(prob.expected.formula);
+    if (!ev.ok) return false;
+    if (!MathUtil.nearlyEqual(ev.value, prob.expected.answer, 1e-3)) return false;
+    if (!(prob.expected.answer > 0)) return false;
+    if (!UNIT_LABELS[prob.expected.unit]) return false;
+    if (!prob.explanation || !prob.explanation.concept || !Array.isArray(prob.explanation.steps)) return false;
+    if (!(prob.explanation.steps.join(' ').includes(String(prob.expected.answer)))) return false;
+    // 別解の式もすべて同じ答えになること
+    for (const f of (prob.expected.acceptedFormulas || [])) {
+      const a = MathUtil.evaluateExpression(f);
+      if (!a.ok || !MathUtil.nearlyEqual(a.value, prob.expected.answer, 1e-3)) return false;
+    }
+    // ダミーの長さが必要な長さと重なっていないこと
+    const req = prob.expected.requiredLengths || [];
+    if ((prob.dummyValues || []).some(d => req.includes(d))) return false;
+    // 式カードに、式で使う数がそろっていること
+    if (prob.cards) {
+      const need = FormulaCheck.usedNumbers(prob.expected.formula);
+      if (need.some(n => !prob.cards.includes(n))) return false;
+    }
+    return true;
+  },
+
+  _pickOrientation(level) {
+    if (level === 1) return 'standard';
+    if (level === 2) return MathUtil.pick(['rot90', 'rot180', 'rot270', 'flipH', 'tilt']);
+    if (level === 3) return MathUtil.pick(['standard', 'rot90', 'flipH', 'tilt']);
+    return 'standard';
+  },
+
+  _build(shapeId, level) {
+    const meta = SHAPES.find(s => s.id === shapeId) || SHAPES[0];
+    if (ExtraShapes.has(shapeId)) return ExtraShapes.build(meta, level);
+    const ori = this._pickOrientation(level);
+    const isReverse = (level === 5 && !['unit_area', 'unit_volume', 'composite_area_g4', 'composite_volume_g5', 'composite_circle_g6'].includes(shapeId));
+
+    // 出題形式の決定
+    let questionType = 'answer_only';
+    if (level === 2 && !['unit_area', 'unit_volume'].includes(shapeId)) questionType = 'length_and_answer';
+    if (level >= 3) questionType = 'formula_and_answer';
+    if (['composite_area_g4', 'composite_volume_g5'].includes(shapeId) && level >= 4) questionType = 'split_formula_answer';
+
+    switch (shapeId) {
+      case 'rectangle': {
+        const w = MathUtil.randInt(4, 12);
+        const h = MathUtil.randInt(3, 9);
+        const area = w * h;
+        const unit = 'cm2';
+        if (isReverse) {
+          return {
+            id: `rect-rev-${Date.now()}`, category: 'area', grade: 4, shape: 'rectangle', shapeName: meta.name,
+            level, orientation: 'standard', questionType: 'formula_and_answer',
+            prompt: `面積が ${area}㎠ の長方形があります。？の長さは何cmですか。`,
+            svgData: {
+              type: 'polygon2d',
+              vertices: [{x:0,y:0},{x:w,y:0},{x:w,y:h},{x:0,y:h}],
+              cornerRightAngles: [{foot:{x:0,y:0},pA:{x:w,y:0},pB:{x:0,y:h}}],
+              edgeLabels: [
+                {from:{x:0,y:0},to:{x:w,y:0},text:`${w}cm`,offset:20},
+                {from:{x:0,y:0},to:{x:0,y:h},text:`？cm`,offset:-24}
+              ]
+            },
+            cards: [area, w, 2],
+            expected: { formula: `${area}/${w}`, answer: h, unit: 'cm', requiredLengths: [area, w] },
+            explanation: { concept: 'たて＝面積÷よこ', steps: [`面積は ${area}㎠、よこは ${w}cm`, `${area} ÷ ${w} ＝ ${h}`, `答え：${h}cm`] }
+          };
+        }
+        return {
+          id: `rect-${Date.now()}`, category: 'area', grade: 4, shape: 'rectangle', shapeName: meta.name,
+          level, orientation: ori, questionType,
+          prompt: 'この長方形の面積を求めましょう。',
+          svgData: {
+            type: 'polygon2d',
+            vertices: [{x:0,y:0},{x:w,y:0},{x:w,y:h},{x:0,y:h}],
+            cornerRightAngles: [{foot:{x:0,y:0},pA:{x:w,y:0},pB:{x:0,y:h}}],
+            edgeLabels: [
+              {from:{x:0,y:0},to:{x:w,y:0},text:`${w}cm`,offset:20},
+              {from:{x:0,y:0},to:{x:0,y:h},text:`${h}cm`,offset:-22}
+            ]
+          },
+          cards: [w, h, 2],
+          lengthOptions: [w, h],
+          expected: { formula: `${w}*${h}`, answer: area, unit, requiredLengths: [w, h] },
+          explanation: { concept: '長方形の面積＝たて×よこ', steps: [`たて ${h}cm、よこ ${w}cm`, `${h} × ${w} ＝ ${area}`, `答え：${area}㎠`] }
+        };
+      }
+
+      case 'square': {
+        const s = MathUtil.randInt(3, 12);
+        const area = s * s;
+        return {
+          id: `sq-${Date.now()}`, category: 'area', grade: 4, shape: 'square', shapeName: meta.name,
+          level, orientation: ori, questionType: (!isReverse && level >= 3) ? 'formula_and_answer' : 'answer_only',
+          prompt: isReverse ? `面積が ${area}㎠ の正方形の1辺の長さは何cmですか。` : 'この正方形の面積を求めましょう。',
+          svgData: {
+            type: 'polygon2d',
+            vertices: [{x:0,y:0},{x:s,y:0},{x:s,y:s},{x:0,y:s}],
+            cornerRightAngles: [{foot:{x:0,y:0},pA:{x:s,y:0},pB:{x:0,y:s}}],
+            edgeLabels: [
+              {from:{x:0,y:0},to:{x:s,y:0},text: isReverse ? '？cm' : `${s}cm`, offset:20},
+              {from:{x:0,y:0},to:{x:0,y:s},text: isReverse ? '？cm' : `${s}cm`, offset:-22}
+            ]
+          },
+          cards: isReverse ? [area, s, 2, 4] : [s, s, 2, 4],
+          expected: isReverse
+            ? { formula: `${area}/${s}`, answer: s, unit: 'cm', requiredLengths: [s] }
+            : { formula: `${s}*${s}`, answer: area, unit: 'cm2', requiredLengths: [s] },
+          explanation: isReverse
+            ? { concept: '同じ数を2回かけて面積になる数を探す', steps: [`${s} × ${s} ＝ ${area}`, `答え：${s}cm`] }
+            : { concept: '正方形の面積＝1辺×1辺', steps: [`1辺が ${s}cm`, `${s} × ${s} ＝ ${area}`, `答え：${area}㎠`] }
+        };
+      }
+
+      case 'unit_area': {
+        const cases = [
+          { fromVal: MathUtil.randInt(2, 9), fromU: 'm2', toU: 'cm2', mult: 10000, note: '1㎡ ＝ 10000㎠' },
+          { fromVal: MathUtil.randInt(2, 8) * 10000, fromU: 'cm2', toU: 'm2', mult: 0.0001, note: '10000㎠ ＝ 1㎡' },
+          { fromVal: MathUtil.randInt(2, 9), fromU: 'a', toU: 'm2', mult: 100, note: '1a ＝ 100㎡' },
+          { fromVal: MathUtil.randInt(2, 9), fromU: 'ha', toU: 'a', mult: 100, note: '1ha ＝ 100a' },
+          { fromVal: MathUtil.randInt(2, 6), fromU: 'km2', toU: 'ha', mult: 100, note: '1㎢ ＝ 100ha' }
+        ];
+        const c = MathUtil.pick(cases);
+        const ans = MathUtil.round(c.fromVal * c.mult, 4);
+        const formula = c.mult >= 1 ? `${c.fromVal}*${c.mult}` : `${c.fromVal}/${Math.round(1/c.mult)}`;
+        return {
+          id: `ua-${Date.now()}`, category: 'area', grade: 4, shape: 'unit_area', shapeName: meta.name,
+          level, orientation: 'standard', questionType: 'answer_only',
+          prompt: `単位をかえましょう。${c.fromVal}${UNIT_LABELS[c.fromU]} は何${UNIT_LABELS[c.toU]}ですか。`,
+          svgData: { type: 'unit_card', fromText: `${c.fromVal} ${UNIT_LABELS[c.fromU]}`, toUnitLabel: UNIT_LABELS[c.toU], hintNote: '面積の単位の関係を思い出そう' },
+          expected: { formula, answer: ans, unit: c.toU },
+          explanation: { concept: c.note, steps: [c.note, `答え：${ans}${UNIT_LABELS[c.toU]}`] }
+        };
+      }
+
+      case 'triangle': {
+        // レベル3・4は鈍角三角形（外側の高さ）＋ダミー斜辺を出題
+        // 斜辺の長さは三平方の数で、図の寸法と正確に合うようにする
+        const isExt = (level === 3 || level === 4);
+        let b = MathUtil.randInt(3, 6) * 2;
+        let h = MathUtil.randInt(4, 9);
+        let apexX = MathUtil.pick([0, b / 2, MathUtil.randInt(1, b - 1)]);
+        let dummySide = null, dummyFrom = null;
+        if (level >= 2 && !isReverse) {
+          const [dx, th, side] = MathUtil.pick([[3,4,5],[6,8,10],[8,6,10],[5,12,13],[9,12,15]]);
+          h = th; dummySide = side;
+          if (isExt) { b = MathUtil.pick([6, 8, 10]); apexX = b + dx; dummyFrom = { x: b, y: 0 }; }
+          else { b = dx + MathUtil.pick([2, 4, 6]); apexX = b - dx; dummyFrom = { x: b, y: 0 }; }
+        }
+        const area = (b * h) / 2;
+
+        if (isReverse) {
+          return {
+            id: `tri-rev-${Date.now()}`, category: 'area', grade: 5, shape: 'triangle', shapeName: meta.name,
+            level, orientation: 'standard', questionType: 'formula_and_answer',
+            prompt: `面積が ${area}㎠ の三角形があります。高さ（？cm）を求めましょう。`,
+            svgData: {
+              type: 'polygon2d',
+              vertices: [{x:0,y:0},{x:b,y:0},{x:b*0.4,y:h}],
+              heightLine: { from:{x:b*0.4,y:h}, to:{x:b*0.4,y:0}, raRef:{x:b,y:0}, label:'？cm', offset:22 },
+              edgeLabels: [{from:{x:0,y:0},to:{x:b,y:0},text:`${b}cm`,offset:20}]
+            },
+            cards: [area, b, 2],
+            expected: { formula: `${area}*2/${b}`, answer: h, unit: 'cm', requiredLengths: [area, b] },
+            explanation: { concept: '高さ＝面積×2÷底辺', steps: [`${area} × 2 ÷ ${b} ＝ ${h}`, `答え：${h}cm`] }
+          };
+        }
+
+        const edgeLabels = [{ from:{x:0,y:0}, to:{x:b,y:0}, text:`${b}cm`, offset:20 }];
+        const dummyValues = [];
+        if (dummySide && dummySide !== h && dummySide !== b) {
+          edgeLabels.push({ from: dummyFrom, to:{x:apexX,y:h}, text:`${dummySide}cm`, offset:20, isDummy: true });
+          dummyValues.push(dummySide);
+        }
+
+        return {
+          id: `tri-${Date.now()}`, category: 'area', grade: 5, shape: 'triangle', shapeName: meta.name,
+          level, orientation: isExt ? 'standard' : ori, questionType,
+          prompt: isExt ? '高さが外側にある三角形の面積を求めましょう。' : 'この三角形の面積を求めましょう。',
+          svgData: {
+            type: 'polygon2d',
+            vertices: [{x:0,y:0},{x:b,y:0},{x:apexX,y:h}],
+            extLine: isExt ? { from:{x:b,y:0}, to:{x:apexX,y:0} } : null,
+            heightLine: { from:{x:apexX,y:h}, to:{x:apexX,y:0}, raRef:{x:apexX === 0 ? b : 0,y:0}, label:`${h}cm`, offset:22 },
+            edgeLabels
+          },
+          cards: dummyValues.length ? [b, h, dummySide, 2] : [b, h, 2],
+          lengthOptions: dummyValues.length ? [b, h, dummySide] : [b, h],
+          dummyValues,
+          expected: { formula: `${b}*${h}/2`, answer: area, unit: 'cm2', requiredLengths: [b, h] },
+          explanation: {
+            concept: '三角形の面積＝底辺×高さ÷2（高さは底辺に垂直な長さ）',
+            steps: [`底辺は ${b}cm、底辺に垂直な高さは ${h}cm`, `${b} × ${h} ÷ 2 ＝ ${area}`, `答え：${area}㎠`]
+          }
+        };
+      }
+
+      case 'parallelogram': {
+        const isExt = (level === 3 || level === 4);
+        let b = MathUtil.randInt(5, 10);
+        let h = MathUtil.randInt(4, 8);
+        let shift = MathUtil.randInt(2, 3);
+        let dummySide = null;
+        if (level >= 2 && !isReverse) {
+          if (isExt) {
+            const c = MathUtil.pick([[5,6,8,10],[6,8,6,10],[8,9,12,15],[10,12,9,15]]);
+            [b, shift, h, dummySide] = c;
+          } else {
+            const c = MathUtil.pick([[3,4,5],[6,8,10],[8,6,10]]);
+            [shift, h, dummySide] = c;
+            if (dummySide === b) b += 1;
+          }
+        }
+        const area = b * h;
+
+        if (isReverse) {
+          return {
+            id: `para-rev-${Date.now()}`, category: 'area', grade: 5, shape: 'parallelogram', shapeName: meta.name,
+            level, orientation: 'standard', questionType: 'formula_and_answer',
+            prompt: `面積が ${area}㎠ の平行四辺形があります。底辺（？cm）を求めましょう。`,
+            svgData: {
+              type: 'polygon2d',
+              vertices: [{x:0,y:0},{x:b,y:0},{x:b+2,y:h},{x:2,y:h}],
+              heightLine: { from:{x:2,y:h}, to:{x:2,y:0}, raRef:{x:b,y:0}, label:`${h}cm`, offset:20 },
+              edgeLabels: [{from:{x:0,y:0},to:{x:b,y:0},text:`？cm`,offset:20}]
+            },
+            cards: [area, h, 2],
+            expected: { formula: `${area}/${h}`, answer: b, unit: 'cm', requiredLengths: [area, h] },
+            explanation: { concept: '底辺＝面積÷高さ', steps: [`${area} ÷ ${h} ＝ ${b}`, `答え：${b}cm`] }
+          };
+        }
+
+        const edgeLabels = [{ from:{x:0,y:0}, to:{x:b,y:0}, text:`${b}cm`, offset:20 }];
+        const dummyValues = [];
+        if (dummySide && dummySide !== h && dummySide !== b) {
+          edgeLabels.push({ from:{x:0,y:0}, to:{x:shift,y:h}, text:`${dummySide}cm`, offset:-20, isDummy: true });
+          dummyValues.push(dummySide);
+        }
+
+        return {
+          id: `para-${Date.now()}`, category: 'area', grade: 5, shape: 'parallelogram', shapeName: meta.name,
+          level, orientation: isExt ? 'standard' : ori, questionType,
+          prompt: isExt ? '高さが外側にある平行四辺形の面積を求めましょう。' : 'この平行四辺形の面積を求めましょう。',
+          svgData: {
+            type: 'polygon2d',
+            vertices: [{x:0,y:0},{x:b,y:0},{x:b+shift,y:h},{x:shift,y:h}],
+            extLine: isExt ? { from:{x:b,y:0}, to:{x:shift,y:0} } : null,
+            heightLine: { from:{x:shift,y:h}, to:{x:shift,y:0}, raRef:{x:0,y:0}, label:`${h}cm`, offset:22 },
+            edgeLabels
+          },
+          cards: dummyValues.length ? [b, h, dummySide, 2] : [b, h, 2],
+          lengthOptions: dummyValues.length ? [b, h, dummySide] : [b, h],
+          dummyValues,
+          expected: { formula: `${b}*${h}`, answer: area, unit: 'cm2', requiredLengths: [b, h] },
+          explanation: {
+            concept: '平行四辺形の面積＝底辺×高さ（斜めの辺ではなく垂直な高さを使う）',
+            steps: [`底辺は ${b}cm、高さは ${h}cm`, `${b} × ${h} ＝ ${area}`, `答え：${area}㎠`]
+          }
+        };
+      }
+
+      case 'trapezoid': {
+        let top = MathUtil.randInt(3, 7);
+        let bot = top + MathUtil.randInt(2, 5);
+        let h = MathUtil.randInt(2, 4) * 2;
+        const isExt = (level === 3 || level === 4);
+        let shift = MathUtil.pick([0, (bot - top) / 2, 1]);
+        let dummySide = null;
+        if (level >= 2 && !isReverse) {
+          if (isExt) {
+            const c = MathUtil.pick([[3,6,6,8,10],[4,8,9,12,15],[5,9,12,9,15]]);
+            [top, bot, shift, h, dummySide] = c;
+          } else {
+            const c = MathUtil.pick([[3,4,5],[6,8,10]]);
+            [shift, h, dummySide] = c;
+            top = MathUtil.randInt(3, 6); bot = top + MathUtil.randInt(2, 4);
+            if ([top, bot, h].includes(dummySide)) bot += 1;
+          }
+        }
+        const area = ((top + bot) * h) / 2;
+        const edgeLabels = [
+          {from:{x:0,y:0},to:{x:bot,y:0},text:`${bot}cm`,offset:20},
+          {from:{x:shift,y:h},to:{x:shift+top,y:h},text:`${top}cm`,offset:-16}
+        ];
+        const dummyValues = [];
+        if (dummySide && ![top, bot, h].includes(dummySide)) {
+          edgeLabels.push({ from:{x:0,y:0}, to:{x:shift,y:h}, text:`${dummySide}cm`, offset:-22, isDummy: true });
+          dummyValues.push(dummySide);
+        }
+        return {
+          id: `trap-${Date.now()}`, category: 'area', grade: 5, shape: 'trapezoid', shapeName: meta.name,
+          level, orientation: isExt || isReverse ? 'standard' : ori,
+          questionType: isReverse ? 'formula_and_answer' : questionType,
+          prompt: isReverse ? `面積が ${area}㎠ の台形があります。高さ（？cm）を求めましょう。`
+            : isExt ? '高さが外側にある台形の面積を求めましょう。' : 'この台形の面積を求めましょう。',
+          svgData: {
+            type: 'polygon2d',
+            vertices: [{x:0,y:0},{x:bot,y:0},{x:shift+top,y:h},{x:shift,y:h}],
+            extLine: isExt ? { from:{x:bot,y:0}, to:{x:shift,y:0} } : null,
+            heightLine: { from:{x:shift,y:h}, to:{x:shift,y:0}, raRef:{x:shift === 0 ? bot : 0,y:0}, label: isReverse ? '？cm' : `${h}cm`, offset:22 },
+            edgeLabels: isReverse ? edgeLabels.slice(0, 2) : edgeLabels
+          },
+          cards: isReverse ? [area, top, bot, 2] : [...new Set([top, bot, h, ...dummyValues, 2])],
+          lengthOptions: [top, bot, h, ...dummyValues],
+          dummyValues: isReverse ? [] : dummyValues,
+          expected: isReverse
+            ? { formula: `${area}*2/(${top}+${bot})`, acceptedFormulas: [`${area}/(${top}+${bot})*2`], answer: h, unit: 'cm', requiredLengths: [area, top, bot] }
+            : { formula: `(${top}+${bot})*${h}/2`, answer: area, unit: 'cm2', requiredLengths: [top, bot, h] },
+          explanation: isReverse
+            ? { concept: '高さ＝面積×2÷(上底＋下底)', steps: [`${area} × 2 ÷ (${top} ＋ ${bot}) ＝ ${h}`, `答え：${h}cm`] }
+            : {
+              concept: '台形の面積＝(上底＋下底)×高さ÷2（斜めの辺ではなく垂直な高さを使う）',
+              steps: [`上底 ${top}cm、下底 ${bot}cm、高さ ${h}cm`, `(${top} ＋ ${bot}) × ${h} ÷ 2 ＝ ${area}`, `答え：${area}㎠`]
+            }
+        };
+      }
+
+      case 'rhombus': {
+        const d1 = MathUtil.randInt(3, 6) * 2;
+        const d2 = MathUtil.randInt(2, 5) * 2;
+        const area = (d1 * d2) / 2;
+        return {
+          id: `rhom-${Date.now()}`, category: 'area', grade: 5, shape: 'rhombus', shapeName: meta.name,
+          level, orientation: isReverse ? 'standard' : ori,
+          questionType: isReverse ? 'formula_and_answer' : questionType,
+          prompt: isReverse ? `面積が ${area}㎠ のひし形があります。もう1本の対角線（？cm）を求めましょう。` : 'このひし形の面積を求めましょう。',
+          svgData: {
+            type: 'polygon2d',
+            vertices: [{x:0,y:d2/2},{x:d1/2,y:0},{x:0,y:-d2/2},{x:-d1/2,y:0}],
+            diagonals: [
+              { from:{x:-d1/2,y:0}, to:{x:d1/2,y:0}, label:`${d1}cm` },
+              { from:{x:0,y:-d2/2}, to:{x:0,y:d2/2}, label: isReverse ? '？cm' : `${d2}cm` }
+            ],
+            centerRightAngle: { foot:{x:0,y:0}, pA:{x:d1/2,y:0}, pB:{x:0,y:d2/2} }
+          },
+          cards: isReverse ? [area, d1, 2] : [d1, d2, 2],
+          lengthOptions: [d1, d2],
+          expected: isReverse
+            ? { formula: `${area}*2/${d1}`, answer: d2, unit: 'cm', requiredLengths: [area, d1] }
+            : { formula: `${d1}*${d2}/2`, answer: area, unit: 'cm2', requiredLengths: [d1, d2] },
+          explanation: isReverse
+            ? { concept: '対角線＝面積×2÷もう1本の対角線', steps: [`${area} × 2 ÷ ${d1} ＝ ${d2}`, `答え：${d2}cm`] }
+            : {
+              concept: 'ひし形の面積＝対角線×対角線÷2',
+              steps: [`2本の対角線は ${d1}cm と ${d2}cm`, `${d1} × ${d2} ÷ 2 ＝ ${area}`, `答え：${area}㎠`]
+            }
+        };
+      }
+
+      case 'cuboid': {
+        const w = MathUtil.randInt(4, 10);
+        const d = MathUtil.randInt(3, 7);
+        const h = MathUtil.randInt(3, 8);
+        const vol = w * d * h;
+        if (isReverse) {
+          return {
+            id: `cub-rev-${Date.now()}`, category: 'volume', grade: 5, shape: 'cuboid', shapeName: meta.name,
+            level, orientation: 'standard', questionType: 'formula_and_answer',
+            prompt: `体積が ${vol}㎤ の直方体があります。高さ（？cm）を求めましょう。`,
+            svgData: { type: 'solid3d', solidType: 'box', lblW: `${w}cm`, lblD: `${d}cm`, lblH: '？cm' },
+            cards: [vol, w, d],
+            expected: { formula: `${vol}/(${w}*${d})`, answer: h, unit: 'cm', requiredLengths: [vol, w, d] },
+            explanation: { concept: '高さ＝体積÷(たて×よこ)', steps: [`底面積は ${w} × ${d} ＝ ${w*d}㎠`, `${vol} ÷ ${w*d} ＝ ${h}`, `答え：${h}cm`] }
+          };
+        }
+        return {
+          id: `cub-${Date.now()}`, category: 'volume', grade: 5, shape: 'cuboid', shapeName: meta.name,
+          level, orientation: 'standard', questionType: level >= 3 ? 'formula_and_answer' : 'answer_only',
+          prompt: 'この直方体の体積を求めましょう。',
+          svgData: { type: 'solid3d', solidType: 'box', lblW: `${w}cm`, lblD: `${d}cm`, lblH: `${h}cm` },
+          cards: [w, d, h],
+          expected: { formula: `${w}*${d}*${h}`, answer: vol, unit: 'cm3', requiredLengths: [w, d, h] },
+          explanation: { concept: '直方体の体積＝たて×よこ×高さ', steps: [`${d} × ${w} × ${h} ＝ ${vol}`, `答え：${vol}㎤`] }
+        };
+      }
+
+      case 'cube': {
+        const s = MathUtil.randInt(2, 8);
+        const vol = s * s * s;
+        return {
+          id: `cube-${Date.now()}`, category: 'volume', grade: 5, shape: 'cube', shapeName: meta.name,
+          level, orientation: 'standard', questionType: level >= 3 ? 'formula_and_answer' : 'answer_only',
+          prompt: 'この立方体の体積を求めましょう。',
+          svgData: { type: 'solid3d', solidType: 'box', wPx: 110, hPx: 110, dxPx: 46, dyPx: -36, lblW: `${s}cm`, lblD: `${s}cm`, lblH: `${s}cm` },
+          cards: [s, s, s],
+          expected: { formula: `${s}*${s}*${s}`, answer: vol, unit: 'cm3', requiredLengths: [s] },
+          explanation: { concept: '立方体の体積＝1辺×1辺×1辺', steps: [`${s} × ${s} × ${s} ＝ ${vol}`, `答え：${vol}㎤`] }
+        };
+      }
+
+      case 'unit_volume': {
+        const cases = [
+          { fromVal: MathUtil.randInt(2, 8), fromU: 'L', toU: 'cm3', mult: 1000, note: '1L ＝ 1000㎤' },
+          { fromVal: MathUtil.randInt(2, 9) * 1000, fromU: 'cm3', toU: 'L', mult: 0.001, note: '1000㎤ ＝ 1L' },
+          { fromVal: MathUtil.randInt(2, 5), fromU: 'm3', toU: 'L', mult: 1000, note: '1㎥ ＝ 1000L' }
+        ];
+        const c = MathUtil.pick(cases);
+        const ans = MathUtil.round(c.fromVal * c.mult, 4);
+        const formula = c.mult >= 1 ? `${c.fromVal}*${c.mult}` : `${c.fromVal}/${Math.round(1/c.mult)}`;
+        return {
+          id: `uv-${Date.now()}`, category: 'volume', grade: 5, shape: 'unit_volume', shapeName: meta.name,
+          level, orientation: 'standard', questionType: 'answer_only',
+          prompt: `単位をかえましょう。${c.fromVal}${UNIT_LABELS[c.fromU]} は何${UNIT_LABELS[c.toU]}ですか。`,
+          svgData: { type: 'unit_card', fromText: `${c.fromVal} ${UNIT_LABELS[c.fromU]}`, toUnitLabel: UNIT_LABELS[c.toU], hintNote: '体積とかさの単位の関係を思い出そう' },
+          expected: { formula, answer: ans, unit: c.toU },
+          explanation: { concept: c.note, steps: [c.note, `答え：${ans}${UNIT_LABELS[c.toU]}`] }
+        };
+      }
+
+      case 'circle': {
+        const r = MathUtil.randInt(2, 10);
+        const showDiameter = (level >= 2);
+        const area = MathUtil.round(r * r * 3.14, 2);
+        return {
+          id: `cir-${Date.now()}`, category: 'area', grade: 6, shape: 'circle', shapeName: meta.name,
+          level, orientation: 'standard', questionType: level >= 3 ? 'formula_and_answer' : 'answer_only',
+          prompt: 'この円の面積を求めましょう。（円周率は3.14とします）',
+          svgData: { type: 'circle2d', variant: 'full', showDiameter, dimText: showDiameter ? `直径 ${r*2}cm` : `半径 ${r}cm` },
+          cards: showDiameter ? [r * 2, r, 2, 3.14] : [r, r, 3.14],
+          dummyValues: showDiameter ? [r * 2] : [],
+          expected: { formula: `${r}*${r}*3.14`, acceptedFormulas: showDiameter ? [`${r*2}/2*${r*2}/2*3.14`] : [], answer: area, unit: 'cm2', requiredLengths: [r] },
+          explanation: {
+            concept: '円の面積＝半径×半径×3.14',
+            steps: [
+              showDiameter ? `直径が ${r*2}cm なので、半径は ${r*2} ÷ 2 ＝ ${r}cm` : `半径は ${r}cm`,
+              `${r} × ${r} × 3.14 ＝ ${area}`,
+              `答え：${area}㎠`
+            ]
+          }
+        };
+      }
+
+      case 'prism_tri': {
+        const b = MathUtil.randInt(3, 6) * 2;
+        const th = MathUtil.randInt(3, 7);
+        const ph = MathUtil.randInt(4, 9);
+        const baseArea = (b * th) / 2;
+        const vol = baseArea * ph;
+        return {
+          id: `ptri-${Date.now()}`, category: 'volume', grade: 6, shape: 'prism_tri', shapeName: meta.name,
+          level, orientation: 'standard', questionType: level >= 3 ? 'formula_and_answer' : 'answer_only',
+          prompt: isReverse ? `体積が ${vol}㎤ の三角柱があります。高さ（？cm）を求めましょう。` : 'この三角柱の体積を求めましょう。',
+          svgData: { type: 'solid3d', solidType: 'prism_tri', lblBase: `${b}cm`, lblTriH: `${th}cm`, lblPrismH: isReverse ? '？cm' : `${ph}cm` },
+          cards: isReverse ? [vol, b, th, 2] : [b, th, 2, ph],
+          expected: isReverse
+            ? { formula: `${vol}/(${b}*${th}/2)`, answer: ph, unit: 'cm', requiredLengths: [vol, b, th] }
+            : { formula: `${b}*${th}/2*${ph}`, answer: vol, unit: 'cm3', requiredLengths: [b, th, ph] },
+          explanation: isReverse
+            ? { concept: '高さ＝体積÷底面積', steps: [`底面積は ${b} × ${th} ÷ 2 ＝ ${baseArea}㎠`, `${vol} ÷ ${baseArea} ＝ ${ph}`, `答え：${ph}cm`] }
+            : {
+              concept: '角柱の体積＝底面積×高さ',
+              steps: [`底面の三角形：${b} × ${th} ÷ 2 ＝ ${baseArea}㎠`, `体積：${baseArea} × ${ph} ＝ ${vol}`, `答え：${vol}㎤`]
+            }
+        };
+      }
+
+      case 'cylinder': {
+        const r = MathUtil.randInt(2, 6);
+        const h = MathUtil.randInt(4, 10);
+        const showDiameter = (level >= 3 && !isReverse);
+        const vol = MathUtil.round(r * r * 3.14 * h, 2);
+        return {
+          id: `cyl-${Date.now()}`, category: 'volume', grade: 6, shape: 'cylinder', shapeName: meta.name,
+          level, orientation: 'standard', questionType: level >= 3 ? 'formula_and_answer' : 'answer_only',
+          prompt: isReverse ? `体積が ${vol}㎤ の円柱があります。高さ（？cm）を求めましょう。（円周率は3.14）` : 'この円柱の体積を求めましょう。（円周率は3.14とします）',
+          svgData: { type: 'solid3d', solidType: 'cylinder', showDiameter, lblRad: showDiameter ? `直径 ${r*2}cm` : `半径 ${r}cm`, lblH: isReverse ? '？cm' : `${h}cm` },
+          cards: isReverse ? [vol, r, 3.14] : showDiameter ? [r * 2, r, 2, 3.14, h] : [r, r, 3.14, h],
+          dummyValues: showDiameter ? [r * 2] : [],
+          expected: isReverse
+            ? { formula: `${vol}/(${r}*${r}*3.14)`, answer: h, unit: 'cm', requiredLengths: [vol, r] }
+            : { formula: `${r}*${r}*3.14*${h}`, acceptedFormulas: showDiameter ? [`${r*2}/2*${r*2}/2*3.14*${h}`] : [], answer: vol, unit: 'cm3', requiredLengths: [r, h] },
+          explanation: isReverse
+            ? { concept: '高さ＝体積÷底面積', steps: [`底面積は ${r} × ${r} × 3.14 ＝ ${MathUtil.round(r*r*3.14,2)}㎠`, `${vol} ÷ ${MathUtil.round(r*r*3.14,2)} ＝ ${h}`, `答え：${h}cm`] }
+            : {
+              concept: '円柱の体積＝底面積（半径×半径×3.14）×高さ',
+              steps: [
+                showDiameter ? `半径は ${r*2} ÷ 2 ＝ ${r}cm` : `半径は ${r}cm`,
+                `底面積×高さ：${r} × ${r} × 3.14 × ${h} ＝ ${vol}`,
+                `答え：${vol}㎤`
+              ]
+            }
+        };
+      }
+
+      default:
+        return this._build('rectangle', 1);
+    }
+  }
+};
+
+
+// 式の「形」まで見る判定：交換・分配で同じになる式は認め、
+// 数だけ偶然合う式（答えそのもの、ダミーの長さの組み合わせ等）は認めない。
+const FormulaCheck = {
+  parse(exprStr) {
+    const ev = MathUtil.evaluateExpression(exprStr);
+    if (!ev.ok) return null;
+    const tokens = ev.tokens; let pos = 0;
+    const peek = () => tokens[pos], eat = () => tokens[pos++];
+    function expr() {
+      let n = term();
+      while (peek() && (peek().value === '+' || peek().value === '-')) { const op = eat().value; n = { op, a: n, b: term() }; }
+      return n;
+    }
+    function term() {
+      let n = factor();
+      while (peek() && (peek().value === '*' || peek().value === '/')) { const op = eat().value; n = { op, a: n, b: factor() }; }
+      return n;
+    }
+    function factor() {
+      const t = eat();
+      if (!t) throw new Error('end');
+      if (t.value === '(') { const n = expr(); if (!eat() || tokens[pos-1].value !== ')') throw new Error('paren'); return n; }
+      if (t.value === '-') return { op: 'neg', a: factor() };
+      if (t.type === 'num') return { num: t.value };
+      throw new Error('token');
+    }
+    try { const n = expr(); return pos === tokens.length ? n : null; } catch (e) { return null; }
+  },
+  // 展開して「係数 × 長さの積」の和に直す。長さは値で識別する。
+  expand(node) {
+    if (!node) return null;
+    if (node.num !== undefined) return [{ c: 1, vars: [String(node.num)] }];
+    if (node.op === 'neg') { const a = this.expand(node.a); return a && a.map(m => ({ c: -m.c, vars: m.vars })); }
+    if (node.op === '+' || node.op === '-') {
+      const a = this.expand(node.a), b = this.expand(node.b);
+      if (!a || !b) return null;
+      return a.concat(b.map(m => ({ c: node.op === '-' ? -m.c : m.c, vars: m.vars })));
+    }
+    if (node.op === '*') {
+      const a = this.expand(node.a), b = this.expand(node.b);
+      if (!a || !b) return null;
+      const out = [];
+      a.forEach(x => b.forEach(y => out.push({ c: x.c * y.c, vars: x.vars.concat(y.vars) })));
+      return out;
+    }
+    if (node.op === '/') {
+      const a = this.expand(node.a), b = this.expand(node.b);
+      if (!a || !b || b.length !== 1) return null;
+      // ÷2 のような定数は係数へ、÷長さ は逆数として残す
+      const denom = b[0];
+      return a.map(m => {
+        let c = m.c / denom.c; const vars = [...m.vars];
+        denom.vars.forEach(v => {
+          if (v === '2') c /= 2;
+          else if (v === '4') c /= 4;
+          else vars.push('1/' + v);
+        });
+        return { c, vars };
+      });
+    }
+    return null;
+  },
+  canonical(node) {
+    if (!node) return '';
+    if (node.num !== undefined) return String(node.num);
+    if (node.op === 'neg') return '(-' + this.canonical(node.a) + ')';
+    if (node.op === '+' || node.op === '*') {
+      const flat = [];
+      const walk = n => { if (n.op === node.op) { walk(n.a); walk(n.b); } else flat.push(this.canonical(n)); };
+      walk(node);
+      return node.op + '(' + flat.sort().join(',') + ')';
+    }
+    return node.op + '(' + this.canonical(node.a) + ',' + this.canonical(node.b) + ')';
+  },
+  signature(exprStr) {
+    const ast = this.parse(exprStr);
+    const terms = this.expand(ast);
+    if (!terms) return ast ? 'canon:' + this.canonical(ast) : null;
+    const map = {};
+    terms.forEach(m => {
+      const key = [...m.vars].sort().join('*');
+      map[key] = (map[key] || 0) + m.c;
+    });
+    return Object.entries(map)
+      .filter(([, c]) => Math.abs(c) > 1e-9)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([k, c]) => `${Math.round(c * 1e6) / 1e6}:${k}`).join('|');
+  },
+  isSameStructure(userFormula, prob) {
+    const sig = this.signature(userFormula);
+    if (!sig) return false;
+    const accepted = [prob.expected.formula, ...(prob.expected.acceptedFormulas || [])];
+    return accepted.some(f => this.signature(f) === sig);
+  },
+  usedNumbers(exprStr) {
+    const ev = MathUtil.evaluateExpression(exprStr);
+    return ev.ok ? ev.tokens.filter(t => t.type === 'num').map(t => t.value) : [];
+  }
+};
+
+// =========================================================================
+// 5. 正誤判定 & 誤答診断エンジン
+// =========================================================================
+const Grader = {
+  grade(prob, input) {
+    const { formulaStr, answerStr, unit, selectedLengths } = input;
+    const userNum = parseFloat((answerStr || '').replace(/[^\d.-]/g, ''));
+    const answerOk = Number.isFinite(userNum) && MathUtil.nearlyEqual(userNum, prob.expected.answer, 0.05);
+    const unitOk = (unit === prob.expected.unit);
+
+    // 式の判定（式入力がある問題のみ）
+    let formulaOk = true;
+    let formulaVal = null;
+    const needsFormula = (prob.questionType === 'formula_and_answer' || prob.questionType === 'split_formula_answer');
+    let formulaValueOk = true, formulaStructureOk = true;
+    if (needsFormula) {
+      const ev = MathUtil.evaluateExpression(formulaStr);
+      formulaValueOk = ev.ok && MathUtil.nearlyEqual(ev.value, prob.expected.answer, 0.05);
+      formulaStructureOk = ev.ok && FormulaCheck.isSameStructure(formulaStr, prob);
+      formulaOk = formulaValueOk && formulaStructureOk;
+      if (ev.ok) formulaVal = ev.value;
+    }
+
+    // 長さ選択の判定（レベル2）
+    let lengthOk = true;
+    if (prob.questionType === 'length_and_answer' && prob.lengthOptions) {
+      const req = [...prob.expected.requiredLengths].sort((a,b)=>a-b);
+      const sel = [...(selectedLengths || [])].sort((a,b)=>a-b);
+      lengthOk = req.length === sel.length && req.every((v, i) => v === sel[i]);
+    }
+
+    const isCorrect = answerOk && unitOk && formulaOk && lengthOk;
+    if (isCorrect) {
+      return { ok: true, errorType: null, feedback: 'せいかい！図形をしっかり見抜いて式と答えを出せたね。' };
+    }
+
+    // 誤答タイプの自動診断
+    // 1. 単位換算ミス
+    if (prob.shape === 'unit_area' || prob.shape === 'unit_volume') {
+      return { ok: false, errorType: 'unit_conversion', feedback: '単位の関係をもう一度たしかめよう。（例：1㎡＝10000㎠、1L＝1000㎤）' };
+    }
+    // 2. 単位ミス
+    if (answerOk && formulaOk && !unitOk) {
+      return { ok: false, errorType: 'unit', feedback: `数値は合っているよ！面積は「㎠」、体積は「㎤」、長さは「cm」など単位をたしかめよう。` };
+    }
+    // 2.5 数は合っても式の形が図形に合っていない
+    if (needsFormula && formulaValueOk && !formulaStructureOk) {
+      return { ok: false, errorType: 'formula', feedback: '答えの数にはなっているけど、その式は図形に合っているかな？ 使う長さと分け方を見直そう。' };
+    }
+    // 3. 計算ミス（式は合っているのに答えだけ違う）
+    if (needsFormula && formulaOk && !answerOk) {
+      return { ok: false, errorType: 'calculation', feedback: '式はバッチリ合っているよ！計算をもう一度ていねいにたしかめよう。' };
+    }
+    // 4. 長さの選択ミス（ダミーの斜辺などを使った）
+    if (!lengthOk || (prob.dummyValues && prob.dummyValues.some(dv => FormulaCheck.usedNumbers(formulaStr).includes(dv)))) {
+      return { ok: false, errorType: 'length_selection', feedback: '使う長さをもう一度見直そう。高さは「底辺に垂直な長さ」だよ（円は半径を使うよ）。' };
+    }
+    // 5. 公式ミス（÷2忘れなど：ちょうど2倍になっている）
+    if (['triangle', 'trapezoid', 'rhombus'].includes(prob.shape) && Number.isFinite(userNum) && MathUtil.nearlyEqual(userNum, prob.expected.answer * 2, 0.1)) {
+      return { ok: false, errorType: 'formula', feedback: `${prob.shapeName}の面積は最後に「÷ 2」を忘れないようにしよう！` };
+    }
+    // 6. 複合図形の構成ミス
+    if (prob.shape.startsWith('composite_')) {
+      return { ok: false, errorType: 'structure', feedback: '図形の分け方（足すのか、全体から引くのか）を補助線を見ながらたしかめよう。' };
+    }
+    // その他
+    return { ok: false, errorType: 'formula', feedback: `公式と図形の数値の対応を確認してみよう。（${prob.explanation.concept}）` };
+  }
+};
+
+// =========================================================================
+// 6. localStorage 学習記録管理
+// =========================================================================
+const Storage = {
+  KEY: 'tt_menseki_taiseki_drill_v1',
+  load() {
+    try {
+      const raw = localStorage.getItem(this.KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        return { history: d.history || [], mistakes: d.mistakes || [], overcome: d.overcome || 0, sound: d.sound !== false };
+      }
+    } catch (e) {}
+    return { history: [], mistakes: [], overcome: 0, sound: true };
+  },
+  save(data) {
+    try { localStorage.setItem(this.KEY, JSON.stringify(data)); } catch (e) {}
+  },
+  recordAttempt(entry) {
+    const data = this.load();
+    data.history.push({ ...entry, ts: Date.now() });
+    if (data.history.length > 500) data.history = data.history.slice(-500);
+    if (!entry.ok) {
+      const found = data.mistakes.find(m => m.shape === entry.shape && m.errorType === entry.errorType);
+      if (found) { found.count++; found.level = entry.level; found.shapeName = entry.shapeName; found.ts = Date.now(); }
+      else data.mistakes.push({ shape: entry.shape, shapeName: entry.shapeName, level: entry.level, errorType: entry.errorType, count: 1, ts: Date.now() });
+    } else {
+      // 同じ図形のまちがいを1つ克服したことにする（特訓の対象を優先）
+      let idx = data.mistakes.findIndex(m => m.shape === entry.shape && entry.targetError && m.errorType === entry.targetError);
+      if (idx < 0) idx = data.mistakes.findIndex(m => m.shape === entry.shape);
+      if (idx >= 0) { data.mistakes.splice(idx, 1); data.overcome++; }
+    }
+    this.save(data);
+    return data;
+  },
+  setSound(on) { const d = this.load(); d.sound = on; this.save(d); },
+  reset() {
+    const d = this.load();
+    this.save({ history: [], mistakes: [], overcome: 0, sound: d.sound });
+  }
+};
+
+// =========================================================================
+// 7. A4縦プリント生成モジュール
+// =========================================================================
+const PrintModule = {
+  generate() {
+    const preset = document.getElementById('printPreset').value;
+    const gradeVal = document.getElementById('printGrade').value;
+    const count = parseInt(document.getElementById('printCount').value, 10);
+    const withAnswer = document.getElementById('printWithAnswer').value === 'yes';
+
+    const allowedShapes = SHAPES.filter(s => gradeVal === 'all' || s.grade <= parseInt(gradeVal, 10));
+    const problems = [];
+    let dealt = null;
+
+    for (let i = 0; i < count; i++) {
+      let pool = allowedShapes;
+      let lv = 1;
+      if (preset === 'basic') { lv = 1; }
+      else if (preset === 'rotated') { lv = 2; pool = allowedShapes.filter(s => s.category === 'area' && s.id !== 'unit_area'); }
+      else if (preset === 'external') { lv = 3; pool = allowedShapes.filter(s => ['triangle', 'parallelogram', 'trapezoid'].includes(s.id)); }
+      else if (preset === 'composite') { lv = 4; pool = allowedShapes.filter(s => s.id.startsWith('composite_')); }
+      else if (preset === 'formula') { lv = 3; }
+      else if (preset === 'check') { lv = MathUtil.pick([1, 2, 3]); }
+
+      if (!pool.length) pool = allowedShapes;
+      dealt = dealt || MathUtil.deal(pool, count);
+      const sh = dealt[i];
+      problems.push(ProblemGenerator.generate(sh.id, lv));
+    }
+
+    const presetNames = {
+      basic: '基本公式の確認', rotated: '向きが変わった図形', external: '高さが外にある図形',
+      composite: '複合図形・複合立体', formula: '式を組み立てる問題', check: '到達度チェック'
+    };
+    const gradeLabel = gradeVal === 'all' ? '4〜6年' : `${gradeVal}年生`;
+
+    let html = `
+      <div class="a4-sheet">
+        <div class="sheet-header">
+          <div>
+            <div class="sheet-title">TT-sensei 面積・体積ドリル【${presetNames[preset]}】</div>
+            <div style="font-size:11px;color:#475569;">対象：${gradeLabel} ／ 面積・体積トレーニング（円周率は3.14）</div>
+          </div>
+          <div class="sheet-meta">
+            <span>年　　組　　名前（　　　　　　　　　）</span>
+            <span>点数（　　 / ${count}）</span>
+          </div>
+        </div>
+        <div class="sheet-grid">
+    `;
+
+    problems.forEach((p, idx) => {
+      const svg = ShapeRenderer.render(p, { printMode: true });
+      html += `
+        <div class="sheet-item">
+          <div class="sheet-item-q">(${idx + 1}) ${p.prompt}</div>
+          <div class="sheet-item-svg">${svg}</div>
+          <div class="sheet-answer-line">
+            <span>式：</span>
+            <span>答え：　　　　　　　　</span>
+          </div>
+        </div>
+      `;
+    });
+
+    html += `</div></div>`;
+
+    if (withAnswer) {
+      html += `
+        <div class="a4-sheet answer-sheet-page">
+          <div class="sheet-header">
+            <div class="sheet-title">解答・解説【${presetNames[preset]}】</div>
+            <div class="sheet-meta"><span>TT-sensei 面積・体積ドリル</span></div>
+          </div>
+          <div class="ans-list">
+      `;
+      problems.forEach((p, idx) => {
+        const dispFormula = p.expected.formula.replace(/\*/g, '×').replace(/\//g, '÷');
+        html += `
+          <div class="ans-item">
+            <div style="font-weight:800;margin-bottom:4px;">(${idx + 1}) ${p.shapeName}</div>
+            <div>式：<strong>${dispFormula}</strong></div>
+            <div>答え：<strong>${p.expected.answer}${UNIT_LABELS[p.expected.unit]}</strong></div>
+            <div style="color:#475569;font-size:11px;margin-top:3px;">ポイント：${p.explanation.concept}</div>
+          </div>
+        `;
+      });
+      html += `</div></div>`;
+    }
+
+    document.getElementById('printPreviewArea').innerHTML = html;
+  }
+};
+
+// =========================================================================
+// 8. UIコントローラー（App）
+// =========================================================================
+const App = {
+  grade: 'all',
+  setupCategory: 'area',
+  setupShape: 'random',
+  setupLevel: 1,
+
+  session: null, // { modeName, problems, index, results, startTime, retryFn }
+  formulaTokens: [],
+  selectedUnit: 'cm2',
+  selectedLengths: [],
+  selectedSplit: null,
+  hintLevel: 0,
+  answeredCurrent: false,
+  selectedLengthIdx: [],
+
+  init() {
+    this.updateHomeStats();
+    this.updateSoundBtn();
+    // Enterキーで答え合わせ／次へ
+    document.getElementById('answerInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        if (!this.answeredCurrent) this.submitAnswer();
+        else this.nextProblem();
+      }
+    });
+  },
+
+  showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+  },
+
+  setGrade(g) {
+    this.grade = g;
+    document.querySelectorAll('.grade-pill').forEach(btn => {
+      btn.classList.toggle('active', String(btn.dataset.grade) === String(g));
+    });
+    if (!document.getElementById('viewSetup').classList.contains('hidden')) {
+      this.renderSetup();
+    }
+    this.showToast(g === 'all' ? '4〜6年生の全範囲を表示します' : `${g}年生までに習う範囲に絞り込みました`);
+  },
+
+  _showView(viewId) {
+    ['viewHome', 'viewSetup', 'viewProblem', 'viewSummary', 'viewRecords', 'viewPrint'].forEach(id => {
+      document.getElementById(id).classList.toggle('hidden', id !== viewId);
+    });
+    document.getElementById('siteHeader').classList.toggle('hidden', viewId === 'viewProblem');
+  },
+
+  goHome() {
+    this._showView('viewHome');
+    this.updateHomeStats();
+  },
+
+  updateHomeStats() {
+    const { history } = Storage.load();
+    const total = history.length;
+    const correct = history.filter(h => h.ok).length;
+    const rate = total ? Math.round((correct / total) * 100) : 0;
+    const data = Storage.load();
+    document.getElementById('homeStats').innerHTML = `
+      <div class="stat-chip"><div class="stat-chip-val">${total}問</div><div class="stat-chip-lbl">といた問題</div></div>
+      <div class="stat-chip"><div class="stat-chip-val">${rate}%</div><div class="stat-chip-lbl">正答率</div></div>
+      <div class="stat-chip"><div class="stat-chip-val">${data.mistakes.length}件</div><div class="stat-chip-lbl">まちがい記録</div></div>
+      <div class="stat-chip"><div class="stat-chip-val">${data.overcome}件</div><div class="stat-chip-lbl">克服した記録</div></div>
+    `;
+  },
+
+  // --- 設定画面 ---
+  openSetup(category) {
+    this.setupCategory = category;
+    this.setupShape = 'random';
+    this.setupLevel = 1;
+    document.getElementById('setupModeLabel').textContent = category === 'area' ? '面積トレーニング' : '体積トレーニング';
+    this.renderSetup();
+    this._showView('viewSetup');
+  },
+
+  renderSetup() {
+    const shapes = SHAPES.filter(s => s.category === this.setupCategory && (this.grade === 'all' || s.grade <= this.grade));
+    let html = `
+      <button class="choice-card ${this.setupShape === 'random' ? 'selected' : ''}" onclick="App.selectSetupShape('random')">
+        <span class="choice-card-title">🎲 ランダム出題</span>
+        <span class="choice-card-sub">選んだ学年の範囲から出題</span>
+      </button>
+    `;
+    shapes.forEach(s => {
+      html += `
+        <button class="choice-card ${this.setupShape === s.id ? 'selected' : ''}" onclick="App.selectSetupShape('${s.id}')">
+          <span class="choice-card-title">${s.name}（${s.grade}年）</span>
+          <span class="choice-card-sub">${s.sub}</span>
+        </button>
+      `;
+    });
+    document.getElementById('setupShapeGrid').innerHTML = html;
+
+    let lvHtml = '';
+    LEVELS.forEach(l => {
+      lvHtml += `
+        <button class="choice-card ${this.setupLevel === l.lv ? 'selected' : ''}" onclick="App.selectSetupLevel(${l.lv})">
+          <span class="choice-card-title">${l.title}</span>
+          <span class="choice-card-sub">${l.desc}</span>
+        </button>
+      `;
+    });
+    document.getElementById('setupLevelGrid').innerHTML = lvHtml;
+  },
+
+  selectSetupShape(id) { this.setupShape = id; this.renderSetup(); },
+  selectSetupLevel(lv) { this.setupLevel = lv; this.renderSetup(); },
+
+  startConfiguredSession() {
+    const shapes = SHAPES.filter(s => s.category === this.setupCategory && (this.grade === 'all' || s.grade <= this.grade));
+    if (!shapes.length) {
+      this.showToast('この学年ではまだ習わない範囲です。学年フィルターを変えてください。');
+      return;
+    }
+    const problems = [];
+    const dealt = MathUtil.deal(shapes, 5);
+    for (let i = 0; i < 5; i++) {
+      const shId = this.setupShape === 'random' ? dealt[i].id : this.setupShape;
+      problems.push(ProblemGenerator.generate(shId, this.setupLevel));
+    }
+    this.startSession({
+      modeName: this.setupCategory === 'area' ? '面積トレーニング' : '体積トレーニング',
+      problems,
+      retryFn: () => this.startConfiguredSession()
+    });
+  },
+
+  // --- 式を組み立てるモード ---
+  startFormulaMode() {
+    const shapes = SHAPES.filter(s => (this.grade === 'all' || s.grade <= this.grade) && !['unit_area', 'unit_volume'].includes(s.id));
+    const problems = [];
+    const dealt = MathUtil.deal(shapes, 5);
+    for (let i = 0; i < 5; i++) {
+      const sh = dealt[i];
+      const lv = MathUtil.pick([3, 4, 5]);
+      problems.push(ProblemGenerator.generate(sh.id, lv));
+    }
+    this.startSession({
+      modeName: '式を組み立てる',
+      problems,
+      retryFn: () => this.startFormulaMode()
+    });
+  },
+
+  // --- 実力チェック（8問） ---
+  startCheckTest() {
+    const shapes = SHAPES.filter(s => this.grade === 'all' || s.grade <= this.grade);
+    const problems = [];
+    const dealt = MathUtil.deal(shapes, 8);
+    for (let i = 0; i < 8; i++) {
+      const sh = dealt[i];
+      const lv = MathUtil.pick([1, 2, 3, 4]);
+      problems.push(ProblemGenerator.generate(sh.id, lv));
+    }
+    this.startSession({
+      modeName: '実力チェック',
+      problems,
+      retryFn: () => this.startCheckTest()
+    });
+  },
+
+  // --- 苦手特訓（まちがい方に合わせた類題5問。敵・HP・タイマーなし） ---
+  startWeaknessTraining() {
+    const { history, mistakes } = Storage.load();
+    const errLabels = {
+      length_selection: '長さの見分け', formula: '公式と式の形', structure: '分け方・引く考え方',
+      calculation: '計算のたしかめ', unit: '単位の見分け', unit_conversion: '単位の換算'
+    };
+    // まちがい記録を優先し、なければ履歴の間違いタイプから選ぶ
+    const counts = {};
+    mistakes.forEach(m => { counts[m.errorType] = (counts[m.errorType] || 0) + m.count; });
+    if (!Object.keys(counts).length) history.filter(h => !h.ok && h.errorType).forEach(h => { counts[h.errorType] = (counts[h.errorType] || 0) + 1; });
+    const targetError = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+
+    const byError = {
+      length_selection: [['triangle',2],['parallelogram',2],['trapezoid',2],['triangle',3],['parallelogram',3]],
+      formula: [['triangle',3],['trapezoid',3],['rhombus',3],['circle',3],['parallelogram',3]],
+      structure: [['composite_area_g4',4],['composite_circle_g6',4],['path_area',4],['quad_general',4],['composite_volume_g5',4]],
+      calculation: [['rectangle',3],['triangle',3],['cuboid',3],['circle',3],['trapezoid',3]],
+      unit: [['rectangle',1],['triangle',1],['cuboid',1],['circle',1],['parallelogram',1]],
+      unit_conversion: [['unit_area',1],['unit_volume',1],['unit_area',1],['unit_volume',1],['unit_area',1]]
+    };
+    let plan = targetError ? byError[targetError] : null;
+    if (!plan) {
+      // 記録がなければ、まちがえた図形の類題
+      const weak = [...new Set(mistakes.map(m => m.shape))];
+      const pool = weak.length ? weak : ['triangle', 'parallelogram', 'composite_area_g4'];
+      plan = Array.from({ length: 5 }, (_, i) => [pool[i % pool.length], 2 + (i % 2)]);
+    }
+    // 学年フィルターより上の図形は出さない
+    const gradeCap = this.grade === 'all' ? 6 : this.grade;
+    plan = plan.map(([id, lv]) => {
+      const meta = SHAPES.find(x => x.id === id);
+      return meta && meta.grade <= gradeCap ? [id, lv] : ['triangle', Math.min(lv, 3)];
+    });
+    const problems = plan.map(([id, lv]) => ProblemGenerator.generate(id, lv));
+    this.startSession({
+      modeName: targetError ? `苦手特訓（${errLabels[targetError]}）` : '苦手特訓',
+      problems, targetError,
+      retryFn: () => this.startWeaknessTraining()
+    });
+  },
+
+  // --- セッション開始 & 問題表示 ---
+  startSession({ modeName, problems, retryFn, targetError = null }) {
+    this.session = { modeName, problems, index: 0, results: [], retryFn, targetError };
+    this._showView('viewProblem');
+    this.renderCurrentProblem();
+  },
+
+  renderCurrentProblem() {
+    const prob = this.session.problems[this.session.index];
+    this.session.probStart = Date.now();
+    this.formulaTokens = [];
+    this.selectedLengths = [];
+    this.selectedLengthIdx = [];
+    this.selectedSplit = null;
+    this.hintLevel = 0;
+    this.answeredCurrent = false;
+
+    // ヘッダー
+    document.getElementById('probModeTag').textContent = `${this.session.modeName}：${prob.shapeName}`;
+    document.getElementById('probLevelTag').textContent = `Lv.${prob.level}（${prob.grade}年）`;
+    const total = this.session.problems.length;
+    const cur = this.session.index + 1;
+    document.getElementById('probProgressText').textContent = `${cur} / ${total}`;
+    document.getElementById('probProgressFill').style.width = `${(cur / total) * 100}%`;
+
+    // 問題文 & SVG
+    document.getElementById('probPrompt').textContent = prob.prompt;
+    document.getElementById('svgStage').innerHTML = ShapeRenderer.render(prob, { highlight: 'none' });
+    document.getElementById('hintBox').classList.add('hidden');
+    this.setNavi('01-normal-smile', prob.splitOptions
+      ? 'まず分け方を考えよう。分けて足す？ 全体から引く？'
+      : prob.questionType === 'length_and_answer'
+        ? '使う長さはどれかな？ 斜めの辺と高さ、見分けられる？'
+        : 'まず図形を見よう。使う長さはどれかな？');
+    document.getElementById('btnHint').textContent = 'かい、ヒントちょうだい';
+
+    // 分け方選択（複合図形）
+    const secSplit = document.getElementById('secSplit');
+    if (prob.splitOptions) {
+      secSplit.classList.remove('hidden');
+      document.getElementById('splitChoices').innerHTML = prob.splitOptions.map(opt =>
+        `<button class="select-chip" data-split="${opt.id}" onclick="App.selectSplit('${opt.id}')">${opt.label}</button>`
+      ).join('');
+    } else {
+      secSplit.classList.add('hidden');
+    }
+
+    // 使う長さ選択（レベル2）
+    const secLength = document.getElementById('secLength');
+    if (prob.questionType === 'length_and_answer' && prob.lengthOptions) {
+      secLength.classList.remove('hidden');
+      document.getElementById('lengthChoices').innerHTML = prob.lengthOptions.map((val, idx) =>
+        `<button class="select-chip" data-idx="${idx}" onclick="App.toggleLength(${idx})">${val}cm</button>`
+      ).join('');
+    } else {
+      secLength.classList.add('hidden');
+    }
+
+    // 式の組み立て（レベル3〜5）
+    const secFormula = document.getElementById('secFormula');
+    const needsFormula = (prob.questionType === 'formula_and_answer' || prob.questionType === 'split_formula_answer');
+    if (needsFormula) {
+      secFormula.classList.remove('hidden');
+      this.renderFormulaDisplay();
+      const nums = Array.from(new Set(prob.cards || []));
+      const ops = ['+', '−', '×', '÷', '(', ')'];
+      let bankHtml = nums.map(n => `<button class="num-card" onclick="App.addFormulaToken('${n}')">${n}</button>`).join('');
+      bankHtml += ops.map(o => `<button class="op-card" onclick="App.addFormulaToken('${o}')">${o}</button>`).join('');
+      bankHtml += `<button class="op-card util" onclick="App.backspaceFormula()">⌫ 1つ消す</button>`;
+      document.getElementById('formulaCards').innerHTML = bankHtml;
+    } else {
+      secFormula.classList.add('hidden');
+    }
+
+    // 答え・単位
+    const ansInput = document.getElementById('answerInput');
+    ansInput.value = '';
+    ansInput.disabled = false;
+    const unitPool = prob.category === 'area'
+      ? (prob.shape === 'unit_area' ? ['cm2', 'm2', 'a', 'ha', 'km2'] : ['cm', 'cm2', 'cm3'])
+      : (prob.shape === 'unit_volume' ? ['cm3', 'm3', 'L'] : ['cm', 'cm2', 'cm3']);
+    this.selectedUnit = null; // 単位も自分で選ぶ
+    document.getElementById('unitGroup').innerHTML = unitPool.map(u =>
+      `<button class="unit-btn ${u === this.selectedUnit ? 'active' : ''}" data-unit="${u}" onclick="App.selectUnit('${u}')">${UNIT_LABELS[u]}</button>`
+    ).join('');
+
+    // ボタン・フィードバック初期化
+    document.getElementById('feedbackArea').classList.add('hidden');
+    document.getElementById('btnSubmit').classList.remove('hidden');
+    document.getElementById('btnNext').classList.add('hidden');
+    // タブレット・スマホでキーボードが勝手に開かないよう、自動フォーカスはしない
+  },
+
+  setNavi(expr, text) {
+    const img = document.getElementById('naviFace');
+    img.style.display = '';
+    img.src = `https://tt-sensei.github.io/navi-character-/assets/web/characters/kai/expressions/${expr}.webp`;
+    document.getElementById('naviSpeech').textContent = text;
+  },
+
+  toggleSound() {
+    const on = !Storage.load().sound;
+    Storage.setSound(on);
+    this.updateSoundBtn();
+    if (on) this.playTone(true);
+  },
+  updateSoundBtn() {
+    const b = document.getElementById('btnSound');
+    if (b) b.textContent = Storage.load().sound ? '音 ON' : '音 OFF';
+  },
+  playTone(ok) {
+    if (!Storage.load().sound) return;
+    try {
+      const ctx = this._audioCtx || (this._audioCtx = new (window.AudioContext || window.webkitAudioContext)());
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = ok ? 880 : 330;
+      g.gain.setValueAtTime(0.08, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.25);
+    } catch (e) {}
+  },
+
+  // ヒントは3段階：①問いかけ ②考え方 ③式の一歩目（答えは出さない）
+  toggleHint() {
+    if (this.answeredCurrent) return;
+    const prob = this.session.problems[this.session.index];
+    this.hintLevel = Math.min(3, this.hintLevel + 1);
+    document.getElementById('svgStage').innerHTML = ShapeRenderer.render(prob, { highlight: 'hint' });
+    const ask = prob.dummyValues && prob.dummyValues.length
+      ? '斜めの辺は使うかな？ 高さは、底辺に垂直な長さだよ。'
+      : prob.splitOptions
+        ? 'どこで分けると、知っている図形になるかな？'
+        : prob.shape === 'circle' || prob.shape === 'cylinder'
+          ? '半径はどれかな？ 直径のまま使わないでね。'
+          : '公式に入れる長さは、図のどこかな？';
+    if (this.hintLevel === 1) {
+      this.setNavi('03-thinking', ask);
+      document.getElementById('btnHint').textContent = 'もう少しヒント';
+    } else if (this.hintLevel === 2) {
+      this.setNavi('04-idea', prob.explanation.concept + '。そしたら、どうすんだっけ？');
+      document.getElementById('btnHint').textContent = '式の一歩目を見せて';
+    } else {
+      const step = prob.explanation.steps.find(x => x.includes('×') || x.includes('÷')) || prob.explanation.steps[0];
+      this.setNavi('07-encouraging', '一歩目はこうだよ。' + step.replace(/＝.*$/, '') + '。つづきは自分でやってみて。');
+      document.getElementById('btnHint').textContent = 'ヒントはここまで';
+    }
+  },
+
+  selectSplit(splitId) {
+    this.selectedSplit = splitId;
+    document.querySelectorAll('#splitChoices .select-chip').forEach(el => {
+      el.classList.toggle('active', el.dataset.split === splitId);
+    });
+    const prob = this.session.problems[this.session.index];
+    document.getElementById('svgStage').innerHTML = ShapeRenderer.render(prob, { highlight: splitId });
+    const opt = (prob.splitOptions || []).find(o => o.id === splitId);
+    if (opt) this.setNavi('04-idea', `「${opt.label}」だね。そしたら、式はどうなる？`);
+  },
+
+  toggleLength(idx) {
+    const prob = this.session.problems[this.session.index];
+    const pos = this.selectedLengthIdx.indexOf(idx);
+    if (pos >= 0) this.selectedLengthIdx.splice(pos, 1);
+    else this.selectedLengthIdx.push(idx);
+    this.selectedLengths = this.selectedLengthIdx.map(i => prob.lengthOptions[i]);
+    document.querySelectorAll('#lengthChoices .select-chip').forEach(el => {
+      el.classList.toggle('active', this.selectedLengthIdx.includes(Number(el.dataset.idx)));
+    });
+  },
+
+  addFormulaToken(tok) {
+    if (this.answeredCurrent) return;
+    this.formulaTokens.push(tok);
+    this.renderFormulaDisplay();
+  },
+
+  backspaceFormula() {
+    if (this.answeredCurrent) return;
+    this.formulaTokens.pop();
+    this.renderFormulaDisplay();
+  },
+
+  clearFormula() {
+    if (this.answeredCurrent) return;
+    this.formulaTokens = [];
+    this.renderFormulaDisplay();
+  },
+
+  renderFormulaDisplay() {
+    const el = document.getElementById('formulaDisplay');
+    if (!this.formulaTokens.length) {
+      el.innerHTML = `<span style="color:#94a3b8;font-size:14px;font-weight:600;">下のカードをタップして式をつくろう</span>`;
+      return;
+    }
+    el.innerHTML = this.formulaTokens.map(t => {
+      const isOp = ['+', '−', '×', '÷', '(', ')'].includes(t);
+      return `<span class="formula-token ${isOp ? 'op' : ''}">${t}</span>`;
+    }).join('');
+  },
+
+  selectUnit(u) {
+    if (this.answeredCurrent) return;
+    this.selectedUnit = u;
+    document.querySelectorAll('#unitGroup .unit-btn').forEach(el => {
+      el.classList.toggle('active', el.dataset.unit === u);
+    });
+  },
+
+  submitAnswer() {
+    if (this.answeredCurrent) return;
+    const prob = this.session.problems[this.session.index];
+    const answerStr = document.getElementById('answerInput').value.trim();
+    const formulaStr = this.formulaTokens.join('');
+
+    if (!answerStr) {
+      this.showToast('答えの数字を入力してね');
+      return;
+    }
+    if (!this.selectedUnit) {
+      this.showToast('単位も選んでね');
+      this.setNavi('03-thinking', '単位はどれかな？ 長さ・面積・体積、たしかめてみて。');
+      return;
+    }
+    const needsFormula = (prob.questionType === 'formula_and_answer' || prob.questionType === 'split_formula_answer');
+    if (needsFormula && !formulaStr) {
+      this.showToast('カードをタップして式を組み立ててね');
+      return;
+    }
+
+    const res = Grader.grade(prob, {
+      formulaStr,
+      answerStr,
+      unit: this.selectedUnit,
+      selectedLengths: this.selectedLengths
+    });
+
+    const elapsedSec = Math.max(1, Math.round((Date.now() - this.session.probStart) / 1000));
+    Storage.recordAttempt({
+      shape: prob.shape,
+      shapeName: prob.shapeName,
+      level: prob.level,
+      ok: res.ok,
+      errorType: res.errorType,
+      targetError: this.session.targetError,
+      hintLevel: this.hintLevel,
+      sec: elapsedSec
+    });
+    this.playTone(res.ok);
+    this.setNavi(res.ok ? '08-celebrating' : '06-troubled',
+      res.ok ? 'できてる。すごいじゃん！' : 'おしい。どこを見直すとよさそう？');
+
+    this.session.results.push({ prob, ok: res.ok, errorType: res.errorType, sec: elapsedSec });
+    this.answeredCurrent = true;
+    document.getElementById('answerInput').disabled = true;
+
+    // 解説ハイライト付きSVGに更新
+    document.getElementById('svgStage').innerHTML = ShapeRenderer.render(prob, { highlight: 'explain' });
+
+    // フィードバック＋ステップ解説表示
+    const fb = document.getElementById('feedbackArea');
+    fb.className = `feedback-card ${res.ok ? 'ok' : 'ng'}`;
+    fb.innerHTML = `
+      <div class="feedback-title">${res.ok ? '⭕ せいかい！' : '❌ もういちど確認しよう'}</div>
+      <div>${res.feedback}</div>
+      <div class="explain-steps">
+        <div style="font-size:12px;opacity:0.85;">【解説ステップ】${prob.explanation.concept}</div>
+        ${prob.explanation.steps.map((st, i) => `<div class="explain-step">${i + 1}. ${st}</div>`).join('')}
+      </div>
+    `;
+    fb.classList.remove('hidden');
+
+    document.getElementById('btnSubmit').classList.add('hidden');
+    const btnNext = document.getElementById('btnNext');
+    btnNext.textContent = (this.session.index + 1 >= this.session.problems.length) ? '結果を見る →' : '次の問題へ →';
+    btnNext.classList.remove('hidden');
+  },
+
+  nextProblem() {
+    if (this.session.index + 1 < this.session.problems.length) {
+      this.session.index++;
+      this.renderCurrentProblem();
+    } else {
+      this.showSummary();
+    }
+  },
+
+  showSummary() {
+    const res = this.session.results;
+    const okCount = res.filter(r => r.ok).length;
+    const avgSec = Math.round(res.reduce((a, b) => a + b.sec, 0) / Math.max(1, res.length));
+    document.getElementById('summaryBadge').textContent = `${this.session.modeName} 完了`;
+    document.getElementById('summaryScore').textContent = `${res.length}問中 ${okCount}問 正解！`;
+    document.getElementById('summarySub').textContent = `正答率：${Math.round((okCount / res.length) * 100)}% ／ 平均解答時間：${avgSec}秒`;
+    document.getElementById('summaryNavi').textContent = okCount === res.length
+      ? '全部できたね。すごいじゃん！'
+      : 'まちがえたところは記録したよ。特訓で取り返そう。';
+
+    document.getElementById('summaryList').innerHTML = res.map((r, i) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);">
+        <div>
+          <strong>(${i + 1}) ${r.prob.shapeName} Lv.${r.prob.level}</strong>
+          <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">答え：${r.prob.expected.answer}${UNIT_LABELS[r.prob.expected.unit]}</span>
+        </div>
+        <span style="font-weight:800;color:${r.ok ? 'var(--success)' : 'var(--danger)'};">${r.ok ? '⭕ 正解' : '❌ 復習'}（${r.sec}秒）</span>
+      </div>
+    `).join('');
+
+    this._showView('viewSummary');
+  },
+
+  retryCurrentSession() {
+    if (this.session && this.session.retryFn) this.session.retryFn();
+  },
+
+  // --- 学習の記録画面 ---
+  openRecords() {
+    const { history } = Storage.load();
+    const total = history.length;
+    const ok = history.filter(h => h.ok).length;
+    const rate = total ? Math.round((ok / total) * 100) : 0;
+    const avgSec = total ? Math.round(history.reduce((a, b) => a + (b.sec || 0), 0) / total) : 0;
+
+    document.getElementById('recordSummaryGrid').innerHTML = `
+      <div class="stat-chip"><div class="stat-chip-val">${total}問</div><div class="stat-chip-lbl">合計解答数</div></div>
+      <div class="stat-chip"><div class="stat-chip-val">${ok}問</div><div class="stat-chip-lbl">正解数</div></div>
+      <div class="stat-chip"><div class="stat-chip-val">${rate}%</div><div class="stat-chip-lbl">全体の正答率</div></div>
+      <div class="stat-chip"><div class="stat-chip-val">${avgSec}秒</div><div class="stat-chip-lbl">平均解答時間</div></div>
+    `;
+
+    const errNames = { length_selection: '長さの選択ミス', formula: '公式・式の形', structure: '分け方のミス', calculation: '計算ミス', unit: '単位ミス', unit_conversion: '単位換算ミス' };
+    const mistakes = Storage.load().mistakes;
+    document.getElementById('recordMistakes').innerHTML = mistakes.length
+      ? mistakes.map(m => `<div class="mistake-row"><span>${m.shapeName} Lv.${m.level}</span><span>${errNames[m.errorType] || m.errorType} ×${m.count}</span></div>`).join('')
+      : '<p style="color:var(--text-muted);font-size:13px;">まちがいの記録はないよ。できてるね。</p>';
+
+    // 図形別
+    const byShape = {};
+    history.forEach(h => {
+      if (!byShape[h.shape]) byShape[h.shape] = { name: h.shapeName, total: 0, ok: 0 };
+      byShape[h.shape].total++;
+      if (h.ok) byShape[h.shape].ok++;
+    });
+    const shapeEntries = Object.values(byShape);
+    document.getElementById('recordByShape').innerHTML = shapeEntries.length
+      ? shapeEntries.map(s => {
+          const r = Math.round((s.ok / s.total) * 100);
+          const cls = r < 60 ? 'bad' : r < 80 ? 'warn' : '';
+          return `<div class="bar-row"><span>${s.name}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${r}%"></div></div><span>${r}% (${s.ok}/${s.total})</span></div>`;
+        }).join('')
+      : '<p style="color:var(--text-muted);font-size:13px;">まだ学習の記録がありません。トレーニングを始めよう！</p>';
+
+    // 間違いタイプ別
+    const errLabels = {
+      length_selection: '長さの選択ミス',
+      formula: '公式・式の形',
+      structure: '複合図形の構成ミス',
+      calculation: '計算ミス',
+      unit: '単位ミス',
+      unit_conversion: '単位換算ミス'
+    };
+    const errCounts = {};
+    history.filter(h => !h.ok && h.errorType).forEach(h => {
+      errCounts[h.errorType] = (errCounts[h.errorType] || 0) + 1;
+    });
+    const errEntries = Object.entries(errCounts);
+    document.getElementById('recordByError').innerHTML = errEntries.length
+      ? errEntries.map(([k, cnt]) => {
+          const pct = Math.min(100, cnt * 20);
+          return `<div class="bar-row"><span>${errLabels[k] || k}</span><div class="bar-track"><div class="bar-fill bad" style="width:${pct}%"></div></div><span>${cnt}回</span></div>`;
+        }).join('')
+      : '<p style="color:var(--text-muted);font-size:13px;">間違いの記録はまだありません。</p>';
+
+    this._showView('viewRecords');
+  },
+
+  confirmResetRecords() {
+    Storage.reset();
+    this.openRecords();
+    this.showToast('学習の記録をリセットしました');
+  },
+
+  // --- プリント画面 ---
+  openPrint() {
+    this._showView('viewPrint');
+    PrintModule.generate();
+  }
+};
+
+window.onload = () => App.init();
+</script>
+</body>
+</html>
