@@ -370,7 +370,7 @@ button:disabled {
 
 .choice-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 10px;
 }
 
@@ -962,13 +962,24 @@ button:disabled {
 }
 
 
+
+/* ステップ表示・島メニュー（情報量を減らす） */
+.step-bar{display:flex;gap:6px;margin-bottom:10px}
+.step-pill{flex:1;text-align:center;padding:7px 2px;border-radius:999px;background:var(--bg);border:1.5px solid var(--border);font-size:12px;font-weight:800;color:var(--text-muted);white-space:nowrap}
+.step-pill.active{background:#fbbf24;border-color:#b45309;color:#451a03;box-shadow:0 0 0 2px #fde68a}
+.step-pill.done{background:var(--primary-light);border-color:var(--primary);color:var(--primary-dark)}
+.sub-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.sub-menu-btn{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;font-size:15px;font-weight:800;box-shadow:var(--shadow-sm)}
+.home-record{font-size:13px;font-weight:700;color:var(--text-muted);margin-top:10px}
+@media(max-width:560px){.sub-menu{grid-template-columns:1fr}.step-pill{font-size:11px}}
+@media(max-width:560px){.prob-header{padding:8px 10px;gap:6px}.progress-track{display:none}.prob-header .btn{white-space:nowrap;padding:7px 9px}.pill-tag{white-space:nowrap}}
 /* ナビキャラ案内 */
 .hero-banner{align-items:stretch}
 .hero-copy{flex:1 1 420px;min-width:260px}
 .hero-flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .hero-flow span{background:#fff;border:1.5px solid #99f6e4;color:#115e59;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}
 .hero-art{flex:0 1 250px;min-width:220px}
-.hero-art img{width:100%;height:220px;object-fit:contain;border-radius:12px;display:block;background:#e0f2fe}
+.hero-art img{width:100%;height:150px;object-fit:contain;border-radius:12px;display:block;background:#e0f2fe}
 .navi-bar{display:flex;align-items:center;gap:10px;margin-top:8px;background:#fff7ed;border:1.5px solid #fed7aa;border-radius:12px;padding:6px 10px;min-height:58px}
 .navi-bar img{width:46px;height:46px;object-fit:cover;border-radius:50%;background:#ffedd5;flex:0 0 auto}
 .navi-name{font-size:11px;font-weight:800;color:#9a3412;white-space:nowrap}
@@ -1038,11 +1049,11 @@ button:disabled {
     <section class="hero-banner">
       <div class="hero-copy">
         <div class="hero-text">
-          <h1>図形を見抜き、式を組み立て、答えを導こう。</h1>
-          <p>向きが変わっても、高さが外にあっても、余計な数字があっても大丈夫。かいと一緒に、図形を読み取る力をつけよう。</p>
+          <h1>図形を見て、式を立てよう。</h1>
+          <p>使う長さを見抜いて、式を立てて、計算する。かいと一緒に進めよう。</p>
         </div>
-        <div class="hero-flow" aria-label="学習の流れ"><span>① 図形を読む</span><span>② 使う長さを見抜く</span><span>③ 式を組み立てる</span><span>④ 計算する</span></div>
-        <div class="hero-stats" id="homeStats" style="margin-top:12px"></div>
+        <div class="hero-flow" aria-label="学習の流れ"><span>① 図形を読む</span><span>② 使う長さを見抜く</span><span>③ 式を立てる</span><span>④ 計算する</span></div>
+        <div class="home-record" id="homeStats"></div>
       </div>
       <div class="hero-art"><img src="https://tt-sensei.github.io/navi-character-/assets/web/groups/learning/group-learning-math-shapes.webp" alt="図形を組み立てるナビキャラたち" onerror="this.style.display='none'"></div>
     </section>
@@ -1053,8 +1064,8 @@ button:disabled {
           <div class="menu-icon" style="background:#ccfbf1;color:#0f766e;">△</div>
           <span class="menu-badge">平面図形</span>
         </div>
-        <h2>面積トレーニング</h2>
-        <p>三角形や台形から、五角形・ドーナツ・葉っぱの形まで練習。</p>
+        <h2>面積の島</h2>
+        <p>三角形・台形・円など。式を立てて求めよう。</p>
       </button>
 
       <button class="menu-card" onclick="App.openSetup('volume')">
@@ -1062,45 +1073,24 @@ button:disabled {
           <div class="menu-icon" style="background:#dbeafe;color:#2563eb;">❐</div>
           <span class="menu-badge">立体図形</span>
         </div>
-        <h2>体積トレーニング</h2>
-        <p>直方体・いろいろな角柱・半円柱・組み合わせた立体の体積を練習。</p>
+        <h2>体積の島</h2>
+        <p>直方体・角柱・円柱など。底面積から考えよう。</p>
       </button>
 
-      <button class="menu-card" onclick="App.startFormulaMode()">
+      <button class="menu-card" onclick="App.openSetup('unit')">
         <div class="menu-card-head">
-          <div class="menu-icon" style="background:#fef3c7;color:#d97706;">式</div>
-          <span class="menu-badge">思考・活用</span>
+          <div class="menu-icon" style="background:#fce7f3;color:#be185d;">換</div>
+          <span class="menu-badge">別の島</span>
         </div>
-        <h2>式を組み立てる</h2>
-        <p>外側の高さ・不要な情報・複合図形・逆算に特化。カードで式を作って解こう。</p>
+        <h2>単位変換の島</h2>
+        <p>㎠・㎡・a・ha・Lなど。面積・体積とは分けて練習。</p>
       </button>
+    </section>
 
-      <button class="menu-card" onclick="App.startCheckTest()">
-        <div class="menu-card-head">
-          <div class="menu-icon" style="background:#e0e7ff;color:#4338ca;">✓</div>
-          <span class="menu-badge">到達度確認</span>
-        </div>
-        <h2>実力チェック</h2>
-        <p>選んだ学年の範囲から全8問を出題。今の実力と苦手ポイントを診断します。</p>
-      </button>
-
-      <button class="menu-card" onclick="App.openRecords()">
-        <div class="menu-card-head">
-          <div class="menu-icon" style="background:#d1fae5;color:#059669;">📊</div>
-          <span class="menu-badge">苦手特訓</span>
-        </div>
-        <h2>学習の記録・特訓</h2>
-        <p>図形別・レベル別の正答率や間違いタイプを確認し、苦手を類題で特訓できます。</p>
-      </button>
-
-      <button class="menu-card" onclick="App.openPrint()">
-        <div class="menu-card-head">
-          <div class="menu-icon" style="background:#f1f5f9;color:#334155;">🖨</div>
-          <span class="menu-badge">A4縦対応</span>
-        </div>
-        <h2>プリント作成</h2>
-        <p>デジタルで理解し、紙で定着。解答ページ付きのA4縦プリントを自動作成します。</p>
-      </button>
+    <section class="sub-menu">
+      <button class="sub-menu-btn" onclick="App.startCheckTest()">✓ 実力チェック</button>
+      <button class="sub-menu-btn" onclick="App.openRecords()">📊 学習の記録・特訓</button>
+      <button class="sub-menu-btn" onclick="App.openPrint()">🖨 プリント作成</button>
     </section>
   </main>
 
@@ -1108,21 +1098,21 @@ button:disabled {
   <main id="viewSetup" class="container hidden">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
       <button class="btn btn-outline btn-sm" onclick="App.goHome()">← ホームへ戻る</button>
-      <span id="setupModeLabel" class="pill-tag">面積トレーニング</span>
+      <span id="setupModeLabel" class="pill-tag">面積の島</span>
     </div>
 
     <div class="panel">
-      <div class="panel-title">1. 練習する図形をえらぶ</div>
+      <div class="panel-title">図形をえらぶ</div>
       <div class="choice-grid" id="setupShapeGrid"></div>
     </div>
 
-    <div class="panel">
-      <div class="panel-title">2. レベルをえらぶ</div>
+    <div class="panel" id="setupLevelPanel">
+      <div class="panel-title">レベルをえらぶ</div>
       <div class="level-row" id="setupLevelGrid"></div>
     </div>
 
     <div style="display:flex;justify-content:flex-end;gap:12px;">
-      <button class="btn btn-primary btn-lg" onclick="App.startConfiguredSession()">この設定でスタート（5問）</button>
+      <button id="setupStartBtn" class="btn btn-primary btn-lg" onclick="App.startConfiguredSession()">スタート（5問）</button>
     </div>
   </main>
 
@@ -1132,7 +1122,6 @@ button:disabled {
       <div class="prob-header-left">
         <button class="btn btn-outline btn-sm" onclick="App.goHome()">← もどる</button>
         <span id="probModeTag" class="pill-tag">面積</span>
-        <span id="probLevelTag" class="pill-tag blue">Lv.1</span>
       </div>
       <div class="prob-header-right">
         <div class="progress-wrap">
@@ -1140,7 +1129,7 @@ button:disabled {
           <span id="probProgressText" class="progress-text">1 / 5</span>
         </div>
         <button id="btnSound" class="btn btn-outline btn-sm sound-btn" onclick="App.toggleSound()" aria-label="音のオン・オフ">音 ON</button>
-        <button id="btnHint" class="btn btn-outline btn-sm" onclick="App.toggleHint()">かい、ヒントちょうだい</button>
+        <button id="btnHint" class="btn btn-outline btn-sm" onclick="App.toggleHint()">ヒント</button>
       </div>
     </header>
 
@@ -1158,22 +1147,23 @@ button:disabled {
 
       <!-- 右：回答エリア -->
       <div class="answer-panel">
-        <!-- 分け方選択（レベル4 複合図形） -->
+        <div id="stepBar" class="step-bar" aria-label="解くステップ"></div>
+        <!-- 分け方選択（複合図形） -->
         <div id="secSplit" class="hidden">
-          <div class="step-label"><span>① 図形の分け方・考え方を選ぶ</span></div>
+          <div class="step-label"><span>② 分け方を選ぶ</span></div>
           <div id="splitChoices" class="chip-row"></div>
         </div>
 
         <!-- 使う長さ選択（レベル2） -->
         <div id="secLength" class="hidden">
-          <div class="step-label"><span>① 計算に使う長さをすべて選ぶ</span></div>
+          <div class="step-label"><span id="lengthStepLabel">② 使う長さを選ぶ</span></div>
           <div id="lengthChoices" class="chip-row"></div>
         </div>
 
         <!-- 式の組み立て（レベル3〜5） -->
         <div id="secFormula" class="hidden">
           <div class="step-label">
-            <span>式を組み立てる（カードをタップ）</span>
+            <span>③ 式を立てる（カードをタップ）</span>
             <button class="btn-ghost btn-sm" onclick="App.clearFormula()">クリア</button>
           </div>
           <div id="formulaDisplay" class="formula-display focused"></div>
@@ -1182,7 +1172,7 @@ button:disabled {
 
         <!-- 答えと単位入力 -->
         <div id="secAnswer">
-          <div class="step-label"><span>答えと単位を入力する</span></div>
+          <div class="step-label"><span>④ 計算する（答えと単位）</span></div>
           <div class="answer-input-row">
             <input id="answerInput" class="answer-input" type="text" inputmode="decimal" placeholder="答え" autocomplete="off">
             <div id="unitGroup" class="unit-group"></div>
@@ -1194,7 +1184,9 @@ button:disabled {
 
         <!-- 下部アクションボタン -->
         <div class="action-footer">
-          <button id="btnSubmit" class="btn btn-primary btn-lg" onclick="App.submitAnswer()">答え合わせ</button>
+          <button id="btnBackPhase" class="btn btn-outline btn-lg hidden" onclick="App.backPhase()">← もどる</button>
+          <button id="btnPhaseNext" class="btn btn-primary btn-lg" onclick="App.advancePhase()">式を立てる →</button>
+          <button id="btnSubmit" class="btn btn-primary btn-lg hidden" onclick="App.submitAnswer()">答え合わせ</button>
           <button id="btnNext" class="btn btn-blue btn-lg hidden" onclick="App.nextProblem()">次の問題へ →</button>
         </div>
       </div>
@@ -1260,8 +1252,9 @@ button:disabled {
             <option value="rotated">向きが変わった図形</option>
             <option value="external">高さが外にある図形</option>
             <option value="composite">複合図形・複合立体</option>
-            <option value="formula">式を組み立てる問題</option>
+            <option value="formula">式を立てる問題</option>
             <option value="check">到達度チェック</option>
+            <option value="unit">単位変換の島</option>
           </select>
         </div>
         <div class="form-group">
@@ -1476,11 +1469,11 @@ const SHAPES = [
 ];
 
 const LEVELS = [
-  { lv: 1, title: 'Lv.1 基本公式', desc: '標準の向きで公式を確認' },
-  { lv: 2, title: 'Lv.2 向きの変化', desc: '回転・反転＋使う長さ選択' },
-  { lv: 3, title: 'Lv.3 外側の高さ', desc: '不要な情報・外側の高さ＋式作成' },
-  { lv: 4, title: 'Lv.4 複合・分割', desc: '分け方を選ぶ＋式作成' },
-  { lv: 5, title: 'Lv.5 逆算・応用', desc: '未知の長さ(？)を求める' }
+  { lv: 1, title: 'Lv.1 基本', desc: '標準の向き' },
+  { lv: 2, title: 'Lv.2 向き', desc: '回転・反転' },
+  { lv: 3, title: 'Lv.3 高さ', desc: '外側の高さ・余分な数字' },
+  { lv: 4, title: 'Lv.4 複合', desc: '分け方を考える' },
+  { lv: 5, title: 'Lv.5 逆算', desc: '？の長さを求める' }
 ];
 
 const UNIT_LABELS = {
@@ -2006,8 +1999,8 @@ const ExtraShapes = {
     return {
       id: `${id}-${Date.now()}`, category: meta.category, grade: meta.grade, shape: id, shapeName: meta.name,
       level, orientation, questionType: level >= 3 ? 'formula_and_answer' : 'answer_only',
-      prompt, svgData: data, cards: [...new Set(cards)], splitOptions: level >= 3 ? splitOptions : null,
-      expected: { formula: f, acceptedFormulas: alt, answer, unit, requiredLengths: [] },
+      prompt, svgData: data, cards: [...new Set(cards)], splitOptions,
+      expected: { formula: f, acceptedFormulas: alt, answer, unit, requiredLengths: data.type === 'tube' ? [data.r, data.s, data.len] : [...new Set([...(data.dims || []).map(d => parseFloat(d.t)), ...(data.depth ? [data.depth] : [])])] },
       explanation: { concept: tip, steps: [tip, `${shown} ＝ ${answer}`, `答え：${answer}${UNIT_LABELS[unit]}`] }
     };
   }
@@ -2130,6 +2123,16 @@ const ProblemGenerator = {
   generate(shapeId, level = 1) {
     for (let attempt = 0; attempt < 15; attempt++) {
       const prob = this._build(shapeId, level);
+      // 全問題で「使う長さ（分け方）→ 式を立てる → 計算する」のステップにする
+      const isUnit = ['unit_area', 'unit_volume'].includes(prob.shape);
+      if (!isUnit && !prob.splitOptions) {
+        if (prob.level === 5) {
+          prob.lengthOptions = [...(prob.expected.requiredLengths || [])];
+        } else if (!prob.lengthOptions && (prob.expected.requiredLengths || []).length) {
+          prob.lengthOptions = [...prob.expected.requiredLengths, ...(prob.dummyValues || [])];
+        }
+      }
+      prob.questionType = prob.splitOptions ? 'split_formula_answer' : 'formula_and_answer';
       if (this.validateProblem(prob)) {
         const sig = `${prob.shape}-${prob.level}-${prob.orientation}-${prob.expected.answer}`;
         if (sig !== this.lastSignature || attempt > 8) {
@@ -2251,7 +2254,7 @@ const ProblemGenerator = {
           },
           cards: isReverse ? [area, s, 2, 4] : [s, s, 2, 4],
           expected: isReverse
-            ? { formula: `${area}/${s}`, answer: s, unit: 'cm', requiredLengths: [s] }
+            ? { formula: `${area}/${s}`, answer: s, unit: 'cm', requiredLengths: [area] }
             : { formula: `${s}*${s}`, answer: area, unit: 'cm2', requiredLengths: [s] },
           explanation: isReverse
             ? { concept: '同じ数を2回かけて面積になる数を探す', steps: [`${s} × ${s} ＝ ${area}`, `答え：${s}cm`] }
@@ -2272,11 +2275,12 @@ const ProblemGenerator = {
         const formula = c.mult >= 1 ? `${c.fromVal}*${c.mult}` : `${c.fromVal}/${Math.round(1/c.mult)}`;
         return {
           id: `ua-${Date.now()}`, category: 'area', grade: 4, shape: 'unit_area', shapeName: meta.name,
-          level, orientation: 'standard', questionType: 'answer_only',
+          level, orientation: 'standard', questionType: 'formula_and_answer',
           prompt: `単位をかえましょう。${c.fromVal}${UNIT_LABELS[c.fromU]} は何${UNIT_LABELS[c.toU]}ですか。`,
           svgData: { type: 'unit_card', fromText: `${c.fromVal} ${UNIT_LABELS[c.fromU]}`, toUnitLabel: UNIT_LABELS[c.toU], hintNote: '面積の単位の関係を思い出そう' },
+          cards: [c.fromVal, c.mult >= 1 ? c.mult : Math.round(1 / c.mult)],
           expected: { formula, answer: ans, unit: c.toU },
-          explanation: { concept: c.note, steps: [c.note, `答え：${ans}${UNIT_LABELS[c.toU]}`] }
+          explanation: { concept: c.note, steps: [c.note, `${formula.replace('*', ' × ').replace('/', ' ÷ ')} ＝ ${ans}`, `答え：${ans}${UNIT_LABELS[c.toU]}`] }
         };
       }
 
@@ -2546,11 +2550,12 @@ const ProblemGenerator = {
         const formula = c.mult >= 1 ? `${c.fromVal}*${c.mult}` : `${c.fromVal}/${Math.round(1/c.mult)}`;
         return {
           id: `uv-${Date.now()}`, category: 'volume', grade: 5, shape: 'unit_volume', shapeName: meta.name,
-          level, orientation: 'standard', questionType: 'answer_only',
+          level, orientation: 'standard', questionType: 'formula_and_answer',
           prompt: `単位をかえましょう。${c.fromVal}${UNIT_LABELS[c.fromU]} は何${UNIT_LABELS[c.toU]}ですか。`,
           svgData: { type: 'unit_card', fromText: `${c.fromVal} ${UNIT_LABELS[c.fromU]}`, toUnitLabel: UNIT_LABELS[c.toU], hintNote: '体積とかさの単位の関係を思い出そう' },
+          cards: [c.fromVal, c.mult >= 1 ? c.mult : Math.round(1 / c.mult)],
           expected: { formula, answer: ans, unit: c.toU },
-          explanation: { concept: c.note, steps: [c.note, `答え：${ans}${UNIT_LABELS[c.toU]}`] }
+          explanation: { concept: c.note, steps: [c.note, `${formula.replace('*', ' × ').replace('/', ' ÷ ')} ＝ ${ans}`, `答え：${ans}${UNIT_LABELS[c.toU]}`] }
         };
       }
 
@@ -2749,7 +2754,7 @@ const Grader = {
     // 式の判定（式入力がある問題のみ）
     let formulaOk = true;
     let formulaVal = null;
-    const needsFormula = (prob.questionType === 'formula_and_answer' || prob.questionType === 'split_formula_answer');
+    const needsFormula = true; // 全問題で式を立てるステップがある
     let formulaValueOk = true, formulaStructureOk = true;
     if (needsFormula) {
       const ev = MathUtil.evaluateExpression(formulaStr);
@@ -2759,9 +2764,9 @@ const Grader = {
       if (ev.ok) formulaVal = ev.value;
     }
 
-    // 長さ選択の判定（レベル2）
+    // 長さ選択の判定（分け方を選んだ問題では対象外）
     let lengthOk = true;
-    if (prob.questionType === 'length_and_answer' && prob.lengthOptions) {
+    if (prob.lengthOptions && !prob.splitOptions && selectedLengths) {
       const req = [...prob.expected.requiredLengths].sort((a,b)=>a-b);
       const sel = [...(selectedLengths || [])].sort((a,b)=>a-b);
       lengthOk = req.length === sel.length && req.every((v, i) => v === sel[i]);
@@ -2858,7 +2863,7 @@ const PrintModule = {
     const count = parseInt(document.getElementById('printCount').value, 10);
     const withAnswer = document.getElementById('printWithAnswer').value === 'yes';
 
-    const allowedShapes = SHAPES.filter(s => gradeVal === 'all' || s.grade <= parseInt(gradeVal, 10));
+    const allowedShapes = SHAPES.filter(s => (gradeVal === 'all' || s.grade <= parseInt(gradeVal, 10)) && (preset === 'unit' ? ['unit_area', 'unit_volume'].includes(s.id) : !['unit_area', 'unit_volume'].includes(s.id)));
     const problems = [];
     let dealt = null;
 
@@ -2871,6 +2876,7 @@ const PrintModule = {
       else if (preset === 'composite') { lv = 4; pool = allowedShapes.filter(s => s.id.startsWith('composite_')); }
       else if (preset === 'formula') { lv = 3; }
       else if (preset === 'check') { lv = MathUtil.pick([1, 2, 3]); }
+      else if (preset === 'unit') { lv = 1; }
 
       if (!pool.length) pool = allowedShapes;
       dealt = dealt || MathUtil.deal(pool, count);
@@ -2880,7 +2886,7 @@ const PrintModule = {
 
     const presetNames = {
       basic: '基本公式の確認', rotated: '向きが変わった図形', external: '高さが外にある図形',
-      composite: '複合図形・複合立体', formula: '式を組み立てる問題', check: '到達度チェック'
+      composite: '複合図形・複合立体', formula: '式を立てる問題', check: '到達度チェック', unit: '単位変換の島'
     };
     const gradeLabel = gradeVal === 'all' ? '4〜6年' : `${gradeVal}年生`;
 
@@ -2889,7 +2895,7 @@ const PrintModule = {
         <div class="sheet-header">
           <div>
             <div class="sheet-title">TT-sensei 面積・体積ドリル【${presetNames[preset]}】</div>
-            <div style="font-size:11px;color:#475569;">対象：${gradeLabel} ／ 面積・体積トレーニング（円周率は3.14）</div>
+            <div style="font-size:11px;color:#475569;">対象：${gradeLabel} ／ 面積・体積ドリル（円周率は3.14）</div>
           </div>
           <div class="sheet-meta">
             <span>年　　組　　名前（　　　　　　　　　）</span>
@@ -2957,6 +2963,7 @@ const App = {
   selectedLengths: [],
   selectedSplit: null,
   hintLevel: 0,
+  phase: 1,
   answeredCurrent: false,
   selectedLengthIdx: [],
 
@@ -3009,12 +3016,9 @@ const App = {
     const correct = history.filter(h => h.ok).length;
     const rate = total ? Math.round((correct / total) * 100) : 0;
     const data = Storage.load();
-    document.getElementById('homeStats').innerHTML = `
-      <div class="stat-chip"><div class="stat-chip-val">${total}問</div><div class="stat-chip-lbl">といた問題</div></div>
-      <div class="stat-chip"><div class="stat-chip-val">${rate}%</div><div class="stat-chip-lbl">正答率</div></div>
-      <div class="stat-chip"><div class="stat-chip-val">${data.mistakes.length}件</div><div class="stat-chip-lbl">まちがい記録</div></div>
-      <div class="stat-chip"><div class="stat-chip-val">${data.overcome}件</div><div class="stat-chip-lbl">克服した記録</div></div>
-    `;
+    document.getElementById('homeStats').textContent = total
+      ? `これまで ${total}問 ・ 正答率 ${rate}% ・ 克服 ${data.overcome}件`
+      : 'まずは島を1つ選んでみよう。';
   },
 
   // --- 設定画面 ---
@@ -3022,24 +3026,31 @@ const App = {
     this.setupCategory = category;
     this.setupShape = 'random';
     this.setupLevel = 1;
-    document.getElementById('setupModeLabel').textContent = category === 'area' ? '面積トレーニング' : '体積トレーニング';
+    document.getElementById('setupModeLabel').textContent =
+      category === 'area' ? '面積の島' : category === 'volume' ? '体積の島' : '単位変換の島';
+    document.getElementById('setupLevelPanel').classList.toggle('hidden', category === 'unit');
     this.renderSetup();
     this._showView('viewSetup');
   },
 
+  _setupShapes() {
+    return SHAPES.filter(s => (this.grade === 'all' || s.grade <= this.grade) && (
+      this.setupCategory === 'unit'
+        ? ['unit_area', 'unit_volume'].includes(s.id)
+        : s.category === this.setupCategory && !['unit_area', 'unit_volume'].includes(s.id)));
+  },
+
   renderSetup() {
-    const shapes = SHAPES.filter(s => s.category === this.setupCategory && (this.grade === 'all' || s.grade <= this.grade));
+    const shapes = this._setupShapes();
     let html = `
       <button class="choice-card ${this.setupShape === 'random' ? 'selected' : ''}" onclick="App.selectSetupShape('random')">
-        <span class="choice-card-title">🎲 ランダム出題</span>
-        <span class="choice-card-sub">選んだ学年の範囲から出題</span>
+        <span class="choice-card-title">🎲 ランダム</span>
       </button>
     `;
     shapes.forEach(s => {
       html += `
         <button class="choice-card ${this.setupShape === s.id ? 'selected' : ''}" onclick="App.selectSetupShape('${s.id}')">
           <span class="choice-card-title">${s.name}（${s.grade}年）</span>
-          <span class="choice-card-sub">${s.sub}</span>
         </button>
       `;
     });
@@ -3061,7 +3072,7 @@ const App = {
   selectSetupLevel(lv) { this.setupLevel = lv; this.renderSetup(); },
 
   startConfiguredSession() {
-    const shapes = SHAPES.filter(s => s.category === this.setupCategory && (this.grade === 'all' || s.grade <= this.grade));
+    const shapes = this._setupShapes();
     if (!shapes.length) {
       this.showToast('この学年ではまだ習わない範囲です。学年フィルターを変えてください。');
       return;
@@ -3070,35 +3081,18 @@ const App = {
     const dealt = MathUtil.deal(shapes, 5);
     for (let i = 0; i < 5; i++) {
       const shId = this.setupShape === 'random' ? dealt[i].id : this.setupShape;
-      problems.push(ProblemGenerator.generate(shId, this.setupLevel));
+      problems.push(ProblemGenerator.generate(shId, this.setupCategory === 'unit' ? 1 : this.setupLevel));
     }
     this.startSession({
-      modeName: this.setupCategory === 'area' ? '面積トレーニング' : '体積トレーニング',
+      modeName: this.setupCategory === 'area' ? '面積の島' : this.setupCategory === 'volume' ? '体積の島' : '単位変換の島',
       problems,
       retryFn: () => this.startConfiguredSession()
     });
   },
 
-  // --- 式を組み立てるモード ---
-  startFormulaMode() {
-    const shapes = SHAPES.filter(s => (this.grade === 'all' || s.grade <= this.grade) && !['unit_area', 'unit_volume'].includes(s.id));
-    const problems = [];
-    const dealt = MathUtil.deal(shapes, 5);
-    for (let i = 0; i < 5; i++) {
-      const sh = dealt[i];
-      const lv = MathUtil.pick([3, 4, 5]);
-      problems.push(ProblemGenerator.generate(sh.id, lv));
-    }
-    this.startSession({
-      modeName: '式を組み立てる',
-      problems,
-      retryFn: () => this.startFormulaMode()
-    });
-  },
-
   // --- 実力チェック（8問） ---
   startCheckTest() {
-    const shapes = SHAPES.filter(s => this.grade === 'all' || s.grade <= this.grade);
+    const shapes = SHAPES.filter(s => (this.grade === 'all' || s.grade <= this.grade) && !['unit_area', 'unit_volume'].includes(s.id));
     const problems = [];
     const dealt = MathUtil.deal(shapes, 8);
     for (let i = 0; i < 8; i++) {
@@ -3170,11 +3164,11 @@ const App = {
     this.selectedLengthIdx = [];
     this.selectedSplit = null;
     this.hintLevel = 0;
+    this.phase = 1;
     this.answeredCurrent = false;
 
     // ヘッダー
-    document.getElementById('probModeTag').textContent = `${this.session.modeName}：${prob.shapeName}`;
-    document.getElementById('probLevelTag').textContent = `Lv.${prob.level}（${prob.grade}年）`;
+    document.getElementById('probModeTag').textContent = prob.shapeName;
     const total = this.session.problems.length;
     const cur = this.session.index + 1;
     document.getElementById('probProgressText').textContent = `${cur} / ${total}`;
@@ -3184,12 +3178,13 @@ const App = {
     document.getElementById('probPrompt').textContent = prob.prompt;
     document.getElementById('svgStage').innerHTML = ShapeRenderer.render(prob, { highlight: 'none' });
     document.getElementById('hintBox').classList.add('hidden');
-    this.setNavi('01-normal-smile', prob.splitOptions
-      ? 'まず分け方を考えよう。分けて足す？ 全体から引く？'
-      : prob.questionType === 'length_and_answer'
-        ? '使う長さはどれかな？ 斜めの辺と高さ、見分けられる？'
-        : 'まず図形を見よう。使う長さはどれかな？');
-    document.getElementById('btnHint').textContent = 'かい、ヒントちょうだい';
+    const isUnit = ['unit_area', 'unit_volume'].includes(prob.shape);
+    this.setNavi('01-normal-smile', isUnit
+      ? '単位の関係を思い出そう。かける？ わる？'
+      : prob.splitOptions
+        ? 'まず分け方を考えよう。分けて足す？ 全体から引く？'
+        : '使う長さはどれかな？ 斜めの辺と高さ、見分けられる？');
+    document.getElementById('btnHint').textContent = 'ヒント';
 
     // 分け方選択（複合図形）
     const secSplit = document.getElementById('secSplit');
@@ -3202,22 +3197,20 @@ const App = {
       secSplit.classList.add('hidden');
     }
 
-    // 使う長さ選択（レベル2）
+    // 使う長さ選択（分け方を選ぶ問題では出さない）
     const secLength = document.getElementById('secLength');
-    if (prob.questionType === 'length_and_answer' && prob.lengthOptions) {
-      secLength.classList.remove('hidden');
+    if (prob.lengthOptions && !prob.splitOptions) {
+      document.getElementById('lengthStepLabel').textContent =
+        prob.level === 5 ? '② 使う数を見抜く' : '② 使う長さを選ぶ';
       document.getElementById('lengthChoices').innerHTML = prob.lengthOptions.map((val, idx) =>
-        `<button class="select-chip" data-idx="${idx}" onclick="App.toggleLength(${idx})">${val}cm</button>`
+        `<button class="select-chip" data-idx="${idx}" onclick="App.toggleLength(${idx})">${val}</button>`
       ).join('');
-    } else {
-      secLength.classList.add('hidden');
     }
+    secLength.classList.add('hidden'); // 表示は setPhase が決める
 
-    // 式の組み立て（レベル3〜5）
+    // 式を立てるステップ（全問題）
     const secFormula = document.getElementById('secFormula');
-    const needsFormula = (prob.questionType === 'formula_and_answer' || prob.questionType === 'split_formula_answer');
-    if (needsFormula) {
-      secFormula.classList.remove('hidden');
+    {
       this.renderFormulaDisplay();
       const nums = Array.from(new Set(prob.cards || []));
       const ops = ['+', '−', '×', '÷', '(', ')'];
@@ -3225,9 +3218,8 @@ const App = {
       bankHtml += ops.map(o => `<button class="op-card" onclick="App.addFormulaToken('${o}')">${o}</button>`).join('');
       bankHtml += `<button class="op-card util" onclick="App.backspaceFormula()">⌫ 1つ消す</button>`;
       document.getElementById('formulaCards').innerHTML = bankHtml;
-    } else {
-      secFormula.classList.add('hidden');
     }
+    secFormula.classList.add('hidden'); // 表示は setPhase が決める
 
     // 答え・単位
     const ansInput = document.getElementById('answerInput');
@@ -3241,11 +3233,91 @@ const App = {
       `<button class="unit-btn ${u === this.selectedUnit ? 'active' : ''}" data-unit="${u}" onclick="App.selectUnit('${u}')">${UNIT_LABELS[u]}</button>`
     ).join('');
 
-    // ボタン・フィードバック初期化
+    // ボタン・フィードバック初期化（単位変換の島は式のステップから）
     document.getElementById('feedbackArea').classList.add('hidden');
-    document.getElementById('btnSubmit').classList.remove('hidden');
     document.getElementById('btnNext').classList.add('hidden');
+    this.setPhase(isUnit ? 2 : 1);
     // タブレット・スマホでキーボードが勝手に開かないよう、自動フォーカスはしない
+  },
+
+  // --- ステップ進行：①図形を読む ②使う長さ／分け方 ③式を立てる ④計算する ---
+  _isUnitProb() {
+    const prob = this.session.problems[this.session.index];
+    return ['unit_area', 'unit_volume'].includes(prob.shape);
+  },
+
+  renderStepBar() {
+    const prob = this.session.problems[this.session.index];
+    const labels = this._isUnitProb()
+      ? ['① 関係を見抜く', '② 式を立てる', '③ 計算する']
+      : ['① 図形を読む', prob.splitOptions ? '② 分け方' : '② 使う長さ', '③ 式を立てる', '④ 計算する'];
+    const active = this.answeredCurrent ? labels.length : (this._isUnitProb() ? this.phase - 1 : this.phase);
+    document.getElementById('stepBar').innerHTML = labels.map((label, i) =>
+      `<span class="step-pill ${i === active ? 'active' : i < active ? 'done' : ''}">${label}</span>`
+    ).join('');
+  },
+
+  setPhase(phase) {
+    this.phase = phase;
+    const prob = this.session.problems[this.session.index];
+    const show = (id, on) => document.getElementById(id).classList.toggle('hidden', !on);
+    show('secSplit', phase === 1 && !!prob.splitOptions);
+    show('secLength', phase === 1 && !!prob.lengthOptions && !prob.splitOptions);
+    show('secFormula', phase >= 2);
+    show('secAnswer', phase >= 3);
+    show('btnBackPhase', phase > (this._isUnitProb() ? 2 : 1) && !this.answeredCurrent);
+    show('btnPhaseNext', phase < 3 && !this.answeredCurrent);
+    show('btnSubmit', phase >= 3 && !this.answeredCurrent);
+    document.getElementById('btnPhaseNext').textContent =
+      phase === 1 ? '式を立てる →' : '計算する →';
+    this.renderStepBar();
+  },
+
+  advancePhase() {
+    if (this.answeredCurrent) return;
+    const prob = this.session.problems[this.session.index];
+    if (this.phase === 1) {
+      if (prob.splitOptions && !this.selectedSplit) {
+        this.showToast('分け方を選んでね');
+        this.setNavi('03-thinking', 'どこで分けると、知っている図形になるかな？');
+        return;
+      }
+      if (prob.lengthOptions && !prob.splitOptions) {
+        const req = [...(prob.expected.requiredLengths || [])].sort((a, b) => a - b);
+        const sel = [...this.selectedLengths].sort((a, b) => a - b);
+        if (req.length !== sel.length || !req.every((v, i) => v === sel[i])) {
+          this.showToast('使う長さをもう一度見てみよう');
+          this.setNavi('03-thinking', '高さは底辺に垂直な長さだよ。斜めの辺は使うかな？');
+          return;
+        }
+      }
+      this.setNavi('04-idea', 'いいね。式を立ててみよう。');
+      this.setPhase(2);
+      return;
+    }
+    if (this.phase === 2) {
+      const formulaStr = this.formulaTokens.join('');
+      if (!formulaStr) {
+        this.showToast('カードをタップして式を立ててね');
+        return;
+      }
+      const ev = MathUtil.evaluateExpression(formulaStr);
+      const ok = ev.ok
+        && MathUtil.nearlyEqual(ev.value, prob.expected.answer, 0.05)
+        && FormulaCheck.isSameStructure(formulaStr, prob);
+      if (!ok) {
+        this.showToast('式を見直してみよう');
+        this.setNavi('03-thinking', 'その式、図形に合ってるかな？ 使う長さと分け方を見直そう。');
+        return;
+      }
+      this.setNavi('07-encouraging', '式が立てられたね。計算してみよう。');
+      this.setPhase(3);
+    }
+  },
+
+  backPhase() {
+    if (this.answeredCurrent) return;
+    this.setPhase(Math.max(this._isUnitProb() ? 2 : 1, this.phase - 1));
   },
 
   setNavi(expr, text) {
@@ -3378,8 +3450,7 @@ const App = {
       this.setNavi('03-thinking', '単位はどれかな？ 長さ・面積・体積、たしかめてみて。');
       return;
     }
-    const needsFormula = (prob.questionType === 'formula_and_answer' || prob.questionType === 'split_formula_answer');
-    if (needsFormula && !formulaStr) {
+    if (!formulaStr) {
       this.showToast('カードをタップして式を組み立ててね');
       return;
     }
@@ -3420,13 +3491,16 @@ const App = {
       <div class="feedback-title">${res.ok ? '⭕ せいかい！' : '❌ もういちど確認しよう'}</div>
       <div>${res.feedback}</div>
       <div class="explain-steps">
-        <div style="font-size:12px;opacity:0.85;">【解説ステップ】${prob.explanation.concept}</div>
-        ${prob.explanation.steps.map((st, i) => `<div class="explain-step">${i + 1}. ${st}</div>`).join('')}
+        <div class="explain-step">${prob.explanation.concept}</div>
+        <div class="explain-step">式：${prob.expected.formula.replace(/\*/g, '×').replace(/\//g, '÷')} ＝ ${prob.expected.answer}${UNIT_LABELS[prob.expected.unit]}</div>
       </div>
     `;
     fb.classList.remove('hidden');
 
     document.getElementById('btnSubmit').classList.add('hidden');
+    document.getElementById('btnPhaseNext').classList.add('hidden');
+    document.getElementById('btnBackPhase').classList.add('hidden');
+    this.renderStepBar();
     const btnNext = document.getElementById('btnNext');
     btnNext.textContent = (this.session.index + 1 >= this.session.problems.length) ? '結果を見る →' : '次の問題へ →';
     btnNext.classList.remove('hidden');
